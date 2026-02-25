@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Gift of Fire — Exam 1 Study Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; background: #f5f5f0; color: #1a1a1a; line-height: 1.7; padding: 20px; }
+  body.rtl { direction: rtl; font-family: 'Arial', sans-serif; }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .header { background: linear-gradient(135deg, #1a237e, #283593); color: white; padding: 40px; border-radius: 12px; margin-bottom: 20px; text-align: center; }
+  .header h1 { font-size: 2em; margin-bottom: 8px; }
+  .header p { font-size: 1.05em; opacity: 0.9; }
+  .badge { display: inline-block; background: #ff6f00; color: white; padding: 6px 18px; border-radius: 20px; font-size: 0.9em; margin-top: 12px; font-weight: bold; }
+
+  /* Language toggle */
+  .lang-bar { text-align: center; margin-bottom: 25px; }
+  .lang-btn { background: #1a237e; color: white; border: none; padding: 10px 28px; border-radius: 25px; font-size: 1em; cursor: pointer; font-weight: bold; letter-spacing: 1px; }
+  .lang-btn:hover { background: #283593; }
+
+  /* Chapter */
+  .chapter { background: white; border-radius: 12px; margin-bottom: 30px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .chapter-header { padding: 20px 30px; color: white; font-size: 1.3em; font-weight: bold; }
+  .ch1 .chapter-header { background: #1565c0; }
+  .ch2 .chapter-header { background: #2e7d32; }
+  .ch3 .chapter-header { background: #6a1b9a; }
+  .ch4 .chapter-header { background: #bf360c; }
+
+  /* Summary */
+  .summary { padding: 25px 30px; background: #f0f4ff; border-bottom: 2px dashed #c5cae9; }
+  .ch2 .summary { background: #f0fff4; border-bottom-color: #c8e6c9; }
+  .ch3 .summary { background: #f5f0ff; border-bottom-color: #e1bee7; }
+  .summary h3 { font-size: 1em; text-transform: uppercase; letter-spacing: 1px; color: #555; margin-bottom: 14px; }
+  .summary-text { font-size: 0.95em; color: #333; margin-bottom: 14px; }
+  .key-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .term { background: white; border-radius: 7px; padding: 9px 13px; border: 1px solid #ddd; }
+  .term strong { color: #1a237e; display: block; font-size: 0.92em; }
+  .ch2 .term strong { color: #2e7d32; }
+  .ch3 .term strong { color: #6a1b9a; }
+  .term span { font-size: 0.85em; color: #444; }
+
+  /* Questions */
+  .questions { padding: 25px 30px; }
+  .questions h3 { font-size: 1em; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 20px; }
+  .question { margin-bottom: 24px; border-left: 4px solid #1565c0; padding-left: 16px; }
+  .ch2 .question { border-left-color: #2e7d32; }
+  .ch3 .question { border-left-color: #6a1b9a; }
+  .ch4 .question { border-left-color: #bf360c; }
+  body.rtl .question { border-left: none; border-right: 4px solid #1565c0; padding-left: 0; padding-right: 16px; }
+  body.rtl .ch2 .question { border-right-color: #2e7d32; }
+  body.rtl .ch3 .question { border-right-color: #6a1b9a; }
+  body.rtl .ch4 .question { border-right-color: #bf360c; }
+
+  .question-text { font-weight: bold; margin-bottom: 10px; font-size: 0.97em; }
+  .q-num { display: inline-block; background: #1565c0; color: white; border-radius: 50%; width: 26px; height: 26px; text-align: center; line-height: 26px; font-size: 0.8em; margin-right: 8px; }
+  .ch2 .q-num { background: #2e7d32; }
+  .ch3 .q-num { background: #6a1b9a; }
+  .ch4 .q-num { background: #bf360c; }
+  body.rtl .q-num { margin-right: 0; margin-left: 8px; }
+
+  .options { list-style: none; }
+  .options li { padding: 7px 12px; margin: 4px 0; border-radius: 6px; font-size: 0.92em; cursor: pointer; border: 1px solid #eee; background: #fafafa; transition: background 0.15s; }
+  .options li:hover { background: #e8eaf6; }
+  .options li.correct { background: #e8f5e9; border-color: #4caf50; color: #1b5e20; font-weight: bold; }
+  .options li.wrong { background: #ffebee; border-color: #f44336; color: #b71c1c; }
+
+  /* Answer key */
+  .answer-key { background: white; border-radius: 12px; padding: 30px; margin-top: 30px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .answer-key h2 { color: #1a237e; margin-bottom: 20px; font-size: 1.4em; }
+  .answer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .answer-cell { background: #f5f5f5; border-radius: 6px; padding: 8px; text-align: center; }
+  .answer-cell .num { color: #888; font-size: 0.78em; }
+  .answer-cell .ans { font-weight: bold; color: #1a237e; font-size: 1.1em; }
+
+  .instructions { background: #fff8e1; border: 1px solid #ffcc02; border-radius: 8px; padding: 14px 20px; margin-bottom: 25px; font-size: 0.92em; }
+
+  /* Hebrew hidden by default */
+  .he { display: none; }
+  body.rtl .en { display: none; }
+  body.rtl .he { display: block; }
+  body.rtl span.he { display: inline; }
+  body.rtl span.en { display: none; }
+  body.rtl .key-terms { direction: rtl; }
+
+  /* Cheat sheet */
+  .cheatsheet {
+    background: #fffde7;
+    border: 2px solid #f9a825;
+    border-radius: 10px;
+    padding: 18px 24px;
+    margin: 0 0 0 0;
+  }
+  .ch2 .cheatsheet { background: #e8f5e9; border-color: #2e7d32; }
+  .ch3 .cheatsheet { background: #f3e5f5; border-color: #6a1b9a; }
+  .cheatsheet h4 {
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #f57f17;
+    margin-bottom: 12px;
+  }
+  .ch2 .cheatsheet h4 { color: #2e7d32; }
+  .ch3 .cheatsheet h4 { color: #6a1b9a; }
+  .cheatsheet ul { list-style: none; }
+  .cheatsheet ul li {
+    padding: 5px 0;
+    border-bottom: 1px dashed #e0e0e0;
+    font-size: 0.92em;
+    line-height: 1.5;
+  }
+  .cheatsheet ul li:last-child { border-bottom: none; }
+  .cheatsheet ul li .label {
+    display: inline-block;
+    background: #f9a825;
+    color: white;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 0.78em;
+    font-weight: bold;
+    margin-left: 6px;
+    margin-right: 2px;
+  }
+  .ch2 .cheatsheet ul li .label { background: #2e7d32; }
+  .ch3 .cheatsheet ul li .label { background: #6a1b9a; }
+  body.rtl .cheatsheet ul li .label { margin-left: 2px; margin-right: 6px; }
+
+  @media(max-width:600px) {
+    .key-terms { grid-template-columns: 1fr; }
+    .answer-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1 class="en">A Gift of Fire — 5th Edition</h1>
+    <h1 class="he">מתנת האש — מהדורה 5</h1>
+    <p>Sara Baase &amp; Timothy Henry</p>
+    <div class="badge">
+      <span class="en">EXAM 1 PREP · Chapters 1–3 · 80 Practice Questions</span>
+      <span class="he">הכנה למבחן 1 · פרקים 1–3 · 80 שאלות אימון</span>
+    </div>
+  </div>
+
+  <!-- Language Toggle -->
+  <div class="lang-bar">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 עברית</button>
+  </div>
+
+  <div class="instructions">
+    <span class="en">📌 <strong>How to use:</strong> Read the chapter summary first, then answer the questions. Click an option — green means correct, red means wrong.</span>
+    <span class="he">📌 <strong>איך להשתמש:</strong> קרא קודם את סיכום הפרק, אחר כך ענה על השאלות. לחץ על תשובה — ירוק = נכון, אדום = טעות.</span>
+  </div>
+
+  <!-- ===================== CHAPTER 1 ===================== -->
+  <div class="chapter ch1">
+    <div class="chapter-header">
+      <span class="en">📘 Chapter 1 — Prologue: Ethics &amp; Technology</span>
+      <span class="he">📘 פרק 1 — מבוא: אתיקה וטכנולוגיה</span>
+    </div>
+
+    <div class="summary">
+      <h3><span class="en">Chapter Summary — Read This First</span><span class="he">סיכום הפרק — קרא קודם</span></h3>
+
+      <!-- CHEAT SHEET -->
+      <div class="cheatsheet he">
+        <h4>⚡ דף ריכוז מהיר — פרק 1</h4>
+        <ul>
+          <li><span class="label">ENIAC</span> המחשב הדיגיטלי הראשון — פותח בשנות ה-<strong>1940</strong> (1945–46), אוניברסיטת פנסילבניה</li>
+          <li><span class="label">ARPANET</span> הרשת שקדמה לאינטרנט — פותחה על ידי משרד ההגנה האמריקאי (1969)</li>
+          <li><span class="label">Alan Turing</span> קבע את <strong>מבחן טיורינג</strong> — סטנדרט למדידת בינה מלאכותית</li>
+          <li><span class="label">Kant (1724–1804)</span> דאונטולוגיה — <strong>כללים מוחלטים ללא קשר לתוצאות</strong>. הציווי הקטגורי: פעל רק לפי כלל שהיית רוצה שכולם יפעלו לפיו</li>
+          <li><span class="label">Mill (1806–1873)</span> אוטיליטריזם — <strong>האושר הגדול ביותר לכמות הגדולה ביותר</strong>. Act = כל מקרה בנפרד. Rule = כללים כלליים</li>
+          <li><span class="label">Locke (1632–1704)</span> זכויות טבעיות — חיים, חירות, רכוש. התומך הראשי ב<strong>זכויות שליליות</strong></li>
+          <li><span class="label">Hobbes (1588–1679)</span> חוזה חברתי — בלי ממשלה החיים "בודדים, עניים, נוראים, אכזריים וקצרים"</li>
+          <li><span class="label">זכות שלילית</span> חופש <strong>מהפרעה</strong> — חופש ביטוי, דת, התאגדות, אמונה. לא צריך שאף אחד יעשה משהו בשבילך</li>
+          <li><span class="label">זכות חיובית</span> מחייבת שאחרים <strong>יעשו</strong> משהו — למשל: זכות לבריאות, זכות לסיוע ממשלתי. "Right to have gov't assist the least advantaged" = זכות חיובית!</li>
+          <li><span class="label">לא נכון</span> דאונטולוגיה מפרשת פעולות <strong>לא</strong> לפי תוצאות — זה של אוטיליטריזם!</li>
+          <li><span class="label">ביקורת על אוטיליטריזם</span> סובייקטיביות, מתעלם מערכים פנימיים, נוקשות. "לא מגיעים לנקודת סיום" — זאת <strong>לא</strong> ביקורת</li>
+          <li><span class="label">נושאי הספר</span> ✅ פשרות בין אינטרסים מתחרים ✅ ללמוד ממבנים ישנים ✅ שלמות כיוון לא מטרה ❌ מתחים צבאי/אזרחי — <strong>לא</strong> נושא בספר</li>
+        </ul>
+      </div>
+      <div class="cheatsheet en" style="display:none;">
+        <h4>⚡ Quick Reference — Chapter 1</h4>
+        <ul>
+          <li><span class="label">ENIAC</span> First digital computer — developed in the <strong>1940s</strong> (1945–46), U. of Pennsylvania</li>
+          <li><span class="label">ARPANET</span> Network that preceded the Internet — built by U.S. Dept of Defense (1969)</li>
+          <li><span class="label">Alan Turing</span> Established the <strong>Turing Test</strong> — standard for measuring artificial intelligence</li>
+          <li><span class="label">Kant (1724–1804)</span> Deontology — <strong>absolute rules regardless of consequences</strong>. Categorical imperative: act only by rules you could universalize</li>
+          <li><span class="label">Mill (1806–1873)</span> Utilitarianism — <strong>greatest happiness for greatest number</strong>. Act = each case. Rule = general rules</li>
+          <li><span class="label">Locke (1632–1704)</span> Natural rights — life, liberty, property. Main proponent of <strong>negative rights</strong></li>
+          <li><span class="label">Hobbes (1588–1679)</span> Social contract — without gov't life is "solitary, poor, nasty, brutish, and short"</li>
+          <li><span class="label">Negative right</span> Freedom <strong>from interference</strong> — free speech, religion, belief, assembly. Nobody has to DO anything for you</li>
+          <li><span class="label">Positive right</span> Requires others to <strong>provide</strong> something — e.g. healthcare, gov't assistance. "Right to have gov't assist the least advantaged" = positive!</li>
+          <li><span class="label">NOT true</span> Deontology does <strong>NOT</strong> interpret actions from an end point — that's utilitarianism!</li>
+          <li><span class="label">NOT a Baase theme</span> "Tensions between military vs. civilian rule" — that is NOT one of her themes</li>
+        </ul>
+      </div>
+
+      <div class="summary-text en">
+        <p><strong>The Big Idea:</strong> The book's title comes from the Greek myth of Prometheus, who stole fire from the gods and gave it to humanity. Fire is both a gift (warmth, cooking, civilization) and a danger (destruction). <em>Computing technology is the same</em> — it brings enormous benefits but also serious risks, and society must learn to manage it wisely.</p>
+        <br>
+        <p><strong>The Pace of Change:</strong> Technology changes far faster than laws and social norms can adapt. The microchip transformed society the way the printing press once did. Examples: smartphones, e-commerce, AI, GPS, social media — all appeared faster than regulations could keep up.</p>
+        <br>
+        <p><strong>Key Historical Computer Milestones (Chapter 1 facts):</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>ENIAC (1940s — specifically 1945–1946):</strong> First general-purpose digital computer. Built at the University of Pennsylvania. The question asks "what decade" — answer: <strong>1940–1950</strong>.</li>
+          <li><strong>ARPANET (1969):</strong> The online communication network that preceded the Internet. Developed by the U.S. Department of Defense. Later evolved into the modern Internet.</li>
+          <li><strong>Alan Turing (1912–1954):</strong> British mathematician and computer scientist. Established the <em>Turing Test</em> — a standard for measuring artificial intelligence (can a machine converse indistinguishably from a human?). Also known for breaking the Nazi Enigma code in WWII.</li>
+          <li><strong>John Searle:</strong> Philosopher who challenged Turing's test with the "Chinese Room" argument — a machine can simulate understanding without actually understanding.</li>
+          <li><strong>Charles Babbage (1791–1871):</strong> 19th-century inventor of the mechanical "Difference Engine" — a precursor to modern computers.</li>
+        </ul>
+        <br>
+        <p><strong>Themes Baase Explores in Gift of Fire (know what IS and is NOT a theme):</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li>✅ Tensions between rivaling concerns (e.g., privacy vs. freedom of speech)</li>
+          <li>✅ Looking at legal structures of old technologies to understand the new</li>
+          <li>✅ Tradeoffs between rivaling concerns</li>
+          <li>✅ Seeing perfection as a direction rather than a goal</li>
+          <li>❌ "Tensions between military vs. civilian rule over technology" — NOT one of Baase's themes</li>
+        </ul>
+        <br>
+        <p><strong>Ethics — The Core Framework:</strong> Ethics is the study of what it means to "do the right thing." It assumes people are rational and make free choices. The book presents four main ethical frameworks:</p>
+        <ul style="margin: 10px 0 0 20px;">
+          <li><strong>Deontological Ethics — Immanuel Kant (1724–1804):</strong> German philosopher. Some actions are absolutely right or wrong, regardless of consequences. Key concept: the <em>categorical imperative</em> — act only according to rules you could will everyone to follow (universalizability). Actions are intrinsically good or bad.</li>
+          <li><strong>Utilitarianism — Jeremy Bentham (1748–1832) &amp; John Stuart Mill (1806–1873):</strong> British philosophers. An action is right if it produces the greatest happiness ("utility") for the greatest number. <em>Act utilitarianism</em> (Bentham-style): evaluate each specific action by its consequences. <em>Rule utilitarianism</em> (Mill): follow rules that generally produce good outcomes.</li>
+          <li><strong>Natural Rights — John Locke (1632–1704):</strong> English philosopher. People have basic rights (life, liberty, property) that exist independently of government and must be respected by everyone. These are God-given or inherent rights — government cannot create or revoke them.</li>
+          <li><strong>Social Contract — Thomas Hobbes (1588–1679) &amp; John Locke (1632–1704):</strong> Hobbes: without government, life is "solitary, poor, nasty, brutish, and short" (State of Nature). People give up some freedoms to a government in exchange for protection. Locke: people could enforce moral rules in a state of nature, but it's better to delegate to a government instituted by social contract.</li>
+          <li><strong>Virtue Ethics — Aristotle (384–322 BC):</strong> Ancient Greek philosopher. Focus on developing good character traits (virtues) and performing virtuous acts. "What kind of person should I be?" rather than "what rule should I follow?"</li>
+        </ul>
+        <br>
+        <p><strong>Negative vs. Positive Rights:</strong></p>
+        <ul style="margin: 5px 0 0 20px;">
+          <li><strong>Negative rights (liberty rights):</strong> The right to act WITHOUT interference — e.g., free speech, freedom of religion, right to believe what you like, right to organize with others socially. No one has to DO anything for you; they just have to leave you alone. <strong>Main proponent: John Locke.</strong></li>
+          <li><strong>Positive rights (claim rights):</strong> Rights that REQUIRE others to provide something — e.g., right to healthcare, right to have government assist the least advantaged. <strong>"Right to have government assist the least advantaged" = POSITIVE right (NOT negative).</strong></li>
+        </ul>
+        <br>
+        <p><strong>Criticisms of Consequentialism (Utilitarianism) — Know These:</strong></p>
+        <ul style="margin: 5px 0 0 20px;">
+          <li>Absolutism leads to exaggerated rigidity and literalism</li>
+          <li>Subjective views of consequences make objective assessments difficult</li>
+          <li>Focus on utility ignores the innate value of important things</li>
+          <li>❌ "One never reaches a final endpoint for evaluating results" — this is NOT a criticism of consequentialism (it's actually a criticism of deontology)</li>
+        </ul>
+        <br>
+        <p><strong>Key "NOT True" facts about ethical theories:</strong></p>
+        <ul style="margin: 5px 0 0 20px;">
+          <li><strong>Deontology IS a form of essentialism</strong> — TRUE (actions have intrinsic moral value)</li>
+          <li><strong>Deontology interprets actions from an end point</strong> — FALSE (that's consequentialism; deontology judges the action itself, not outcomes)</li>
+          <li><strong>Utilitarianism is more likely to be distorted by personal opinion</strong> than deontology — because calculating "happiness" is subjective</li>
+          <li><strong>Both Mill and Bentham were utilitarians</strong> — TRUE</li>
+        </ul>
+      </div>
+
+      <div class="summary-text he">
+        <p><strong>הרעיון המרכזי:</strong> שם הספר לקוח מהמיתוס היווני על פרומתאוס שגנב את האש מהאלים ונתן אותה לבני האדם. האש היא גם מתנה (חום, בישול, ציוויליזציה) וגם סכנה (הרס). <em>כך גם הטכנולוגיה הממוחשבת</em> — היא מביאה יתרונות עצומים אבל גם סיכונים רציניים, והחברה חייבת ללמוד לנהל אותה בחוכמה.</p>
+        <br>
+        <p><strong>קצב השינוי:</strong> הטכנולוגיה משתנה הרבה יותר מהר ממה שחוקים ונורמות חברתיות יכולים להתאים את עצמם. המיקרוצ'יפ שינה את החברה כפי שעשתה זאת מכבש הדפוס. דוגמאות: סמארטפונים, מסחר אלקטרוני, AI, GPS, רשתות חברתיות — כולם הופיעו מהר יותר ממה שהרגולציה יכלה לעמוד בקצב.</p>
+        <br>
+        <p><strong>אתיקה — המסגרת הבסיסית:</strong> אתיקה היא חקר מה פירושו "לעשות את הדבר הנכון." היא מניחה שבני האדם רציונליים ומקבלים בחירות חופשיות. ארבע גישות אתיות עיקריות:</p>
+        <ul style="margin: 10px 0 0 20px;">
+          <li><strong>דאונטולוגיה — עמנואל קאנט (1724–1804):</strong> פילוסוף גרמני. פעולות מסוימות נכונות או שגויות באופן מוחלט, ללא קשר לתוצאות. מושג מפתח: <em>הציווי הקטגורי</em> — פעל רק לפי כללים שהיית יכול לרצות שכולם יפעלו לפיהם (אוניברסליות). פעולות הן טובות או רעות מטבען.</li>
+          <li><strong>אוטיליטריזם — ג'רמי בנתהם (1748–1832) ו-ג'ון סטיוארט מיל (1806–1873):</strong> פילוסופים בריטים. פעולה נכונה אם היא מייצרת את האושר הגדול ביותר לכמות הגדולה ביותר. <em>אוטיליטריזם מעשי</em> (בסגנון בנתהם): הערכת כל פעולה לפי תוצאותיה. <em>אוטיליטריזם כללי</em> (מיל): עקוב אחר כללים שבדרך כלל מייצרים תוצאות טובות.</li>
+          <li><strong>זכויות טבעיות — ג'ון לוק (1632–1704):</strong> פילוסוף אנגלי. לאנשים יש זכויות בסיסיות (חיים, חירות, רכוש) שקיימות ללא תלות בממשלה וחייבות להיות מכובדות על ידי כולם. אלו הן זכויות מולדות — הממשלה לא יכולה ליצור אותן או לבטלן.</li>
+          <li><strong>חוזה חברתי — תומס הובס (1588–1679) וג'ון לוק (1632–1704):</strong> הובס: ללא ממשלה, החיים הם "בודדים, עניים, נוראים, אכזריים וקצרים" (מצב הטבע). אנשים מוותרים על חלק מחירויותיהם לממשלה תמורת הגנה. לוק: אנשים יכלו לאכוף כללים מוסריים במצב הטבע, אבל עדיף להאציל זאת לממשלה שנוסדה על ידי חוזה חברתי.</li>
+          <li><strong>אתיקת מידות — אריסטו (384–322 לפנה"ס):</strong> פילוסוף יווני עתיק. התמקדות בפיתוח תכונות אופי טובות (מידות) וביצוע מעשים מוסריים. "מה סוג האדם שאני צריך להיות?" ולא "איזה כלל אני צריך לעקוב אחריו?"</li>
+        </ul>
+        <br>
+        <p><strong>זכויות שליליות לעומת זכויות חיוביות:</strong></p>
+        <ul style="margin: 5px 0 0 20px;">
+          <li><strong>זכויות שליליות (זכויות חירות):</strong> הזכות לפעול ללא הפרעה — למשל, חופש הביטוי, חופש הדת. אף אחד לא צריך לעשות משהו בשבילך; רק לא להפריע לך.</li>
+          <li><strong>זכויות חיוביות (זכויות תביעה):</strong> זכויות שמחייבות אחרים לספק משהו — למשל, זכות לבריאות פירושה שאחרים חייבים לשלם עליה.</li>
+        </ul>
+      </div>
+
+      <div class="key-terms">
+        <div class="term"><strong><span class="en">Deontological Ethics (Kant)</span><span class="he">אתיקה דאונטולוגית (קאנט)</span></strong><span class="en">Absolute moral rules regardless of consequences</span><span class="he">כללים מוסריים מוחלטים ללא קשר לתוצאות</span></div>
+        <div class="term"><strong><span class="en">Utilitarianism (Mill)</span><span class="he">אוטיליטריזם (מיל)</span></strong><span class="en">Greatest happiness for the greatest number</span><span class="he">האושר הגדול ביותר לכמות הגדולה ביותר</span></div>
+        <div class="term"><strong><span class="en">Negative Right</span><span class="he">זכות שלילית</span></strong><span class="en">Right to act without interference (e.g., free speech)</span><span class="he">זכות לפעול ללא הפרעה (למשל, חופש ביטוי)</span></div>
+        <div class="term"><strong><span class="en">Positive Right</span><span class="he">זכות חיובית</span></strong><span class="en">Requires others to provide something (e.g., healthcare)</span><span class="he">מחייבת אחרים לספק משהו (למשל, בריאות)</span></div>
+        <div class="term"><strong><span class="en">Natural Rights (Locke)</span><span class="he">זכויות טבעיות (לוק)</span></strong><span class="en">Life, liberty, property — independent of government</span><span class="he">חיים, חירות, רכוש — ללא תלות בממשלה</span></div>
+        <div class="term"><strong><span class="en">Social Contract</span><span class="he">חוזה חברתי</span></strong><span class="en">People give freedoms to gov't in exchange for protection</span><span class="he">אנשים מוותרים על חירויות לממשלה תמורת הגנה</span></div>
+      </div>
+    </div>
+
+    <div class="questions">
+      <h3><span class="en">Practice Questions — Chapter 1</span><span class="he">שאלות אימון — פרק 1</span></h3>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">1</span><span class="en">What is the central metaphor of "A Gift of Fire"?</span><span class="he">מה המטאפורה המרכזית של "מתנת האש"?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) The warmth technology brings to human relationships</span><span class="he">א) החום שהטכנולוגיה מביאה ליחסים אנושיים</span></li>
+          <li data-correct="true"><span class="en">B) Like Prometheus's fire, technology offers great benefits but also serious dangers</span><span class="he">ב) כמו האש של פרומתאוס, הטכנולוגיה מציעה יתרונות גדולים אבל גם סכנות רציניות</span></li>
+          <li data-correct="false"><span class="en">C) The destructive power of computer viruses</span><span class="he">ג) הכוח ההרסני של וירוסי מחשב</span></li>
+          <li data-correct="false"><span class="en">D) The speed at which information spreads online</span><span class="he">ד) המהירות שבה מידע מתפשט ברשת</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">2</span><span class="en">Ethics assumes which fundamental characteristic of humans?</span><span class="he">אתיקה מניחה איזה מאפיין בסיסי של בני אדם?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Humans are naturally selfish</span><span class="he">א) בני אדם הם באופן טבעי אנוכיים</span></li>
+          <li data-correct="false"><span class="en">B) Humans always follow laws</span><span class="he">ב) בני אדם תמיד מצייתים לחוקים</span></li>
+          <li data-correct="true"><span class="en">C) Humans are rational and make free choices</span><span class="he">ג) בני אדם הם רציונליים ומקבלים בחירות חופשיות</span></li>
+          <li data-correct="false"><span class="en">D) Humans are guided primarily by emotion</span><span class="he">ד) בני אדם מונחים בעיקר על ידי רגשות</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">3</span><span class="en">The right to free speech is an example of which type of right?</span><span class="he">זכות חופש הביטוי היא דוגמה לאיזה סוג של זכות?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Positive right</span><span class="he">א) זכות חיובית</span></li>
+          <li data-correct="true"><span class="en">B) Negative right (liberty right)</span><span class="he">ב) זכות שלילית (זכות חירות)</span></li>
+          <li data-correct="false"><span class="en">C) Claim right</span><span class="he">ג) זכות תביעה</span></li>
+          <li data-correct="false"><span class="en">D) Constitutional entitlement</span><span class="he">ד) זכאות חוקתית</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">4</span><span class="en">A law requiring citizens to pay taxes for others' free healthcare is grounded in which type of right?</span><span class="he">חוק המחייב אזרחים לשלם מסים לבריאות חינמית של אחרים מבוסס על איזה סוג זכות?</span></div>
+        <ul class="options">
+          <li data-correct="true"><span class="en">A) Positive (claim) right</span><span class="he">א) זכות חיובית (זכות תביעה)</span></li>
+          <li data-correct="false"><span class="en">B) Negative right</span><span class="he">ב) זכות שלילית</span></li>
+          <li data-correct="false"><span class="en">C) Natural right</span><span class="he">ג) זכות טבעית</span></li>
+          <li data-correct="false"><span class="en">D) Constitutional right</span><span class="he">ד) זכות חוקתית</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">5</span><span class="en">Kant's deontological ethics holds that:</span><span class="he">האתיקה הדאונטולוגית של קאנט גורסת כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Actions should be judged solely by their outcomes</span><span class="he">א) פעולות יש לשפוט אך ורק לפי תוצאותיהן</span></li>
+          <li data-correct="false"><span class="en">B) The greatest good for the greatest number is the moral standard</span><span class="he">ב) הטוב הגדול ביותר לכמות הגדולה ביותר הוא הסטנדרט המוסרי</span></li>
+          <li data-correct="true"><span class="en">C) Certain actions are absolutely right or wrong regardless of consequences</span><span class="he">ג) פעולות מסוימות הן נכונות או שגויות באופן מוחלט ללא קשר לתוצאות</span></li>
+          <li data-correct="false"><span class="en">D) Morality is determined by cultural norms</span><span class="he">ד) המוסר נקבע על ידי נורמות תרבותיות</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">6</span><span class="en">John Stuart Mill is associated with which ethical theory?</span><span class="he">ג'ון סטיוארט מיל קשור לאיזו תיאוריה אתית?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Deontological ethics</span><span class="he">א) אתיקה דאונטולוגית</span></li>
+          <li data-correct="false"><span class="en">B) Natural rights theory</span><span class="he">ב) תיאוריית זכויות טבעיות</span></li>
+          <li data-correct="false"><span class="en">C) Social contract theory</span><span class="he">ג) תיאוריית החוזה החברתי</span></li>
+          <li data-correct="true"><span class="en">D) Utilitarianism</span><span class="he">ד) אוטיליטריזם</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">7</span><span class="en">Rule utilitarianism states that an action is right if:</span><span class="he">אוטיליטריזם כללי קובע שפעולה נכונה אם:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) It produces the most happiness in this specific case</span><span class="he">א) היא מייצרת את האושר הגדול ביותר במקרה הספציפי הזה</span></li>
+          <li data-correct="true"><span class="en">B) It conforms to a rule that generally leads to the greatest good</span><span class="he">ב) היא תואמת כלל שבדרך כלל מוביל לטוב הגדול ביותר</span></li>
+          <li data-correct="false"><span class="en">C) It follows absolute moral duties</span><span class="he">ג) היא עוקבת אחר חובות מוסריות מוחלטות</span></li>
+          <li data-correct="false"><span class="en">D) It is approved by a social contract</span><span class="he">ד) היא מאושרת על ידי חוזה חברתי</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">8</span><span class="en">Locke's natural rights theory argues that rights to life, liberty, and property:</span><span class="he">תיאוריית הזכויות הטבעיות של לוק טוענת שזכויות לחיים, חירות ורכוש:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Are granted by the government</span><span class="he">א) ניתנות על ידי הממשלה</span></li>
+          <li data-correct="false"><span class="en">B) Are only valid within democratic societies</span><span class="he">ב) תקפות רק בחברות דמוקרטיות</span></li>
+          <li data-correct="true"><span class="en">C) Exist independently of government and must be respected by all</span><span class="he">ג) קיימות ללא תלות בממשלה וחייבות להיות מכובדות על ידי כולם</span></li>
+          <li data-correct="false"><span class="en">D) Can be taken away by majority vote</span><span class="he">ד) ניתן להסירן על ידי הצבעת רוב</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">9</span><span class="en">The social contract theory suggests that:</span><span class="he">תיאוריית החוזה החברתי מציעה כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) People have no obligations to others in society</span><span class="he">א) לאנשים אין חובות כלפי אחרים בחברה</span></li>
+          <li data-correct="true"><span class="en">B) People give up some freedoms to government in exchange for protection of their rights</span><span class="he">ב) אנשים מוותרים על חלק מחירויותיהם לממשלה תמורת הגנה על זכויותיהם</span></li>
+          <li data-correct="false"><span class="en">C) Ethics is determined by the strongest individual</span><span class="he">ג) המוסר נקבע על ידי היחיד החזק ביותר</span></li>
+          <li data-correct="false"><span class="en">D) Government has unlimited authority over citizens</span><span class="he">ד) לממשלה יש סמכות בלתי מוגבלת על האזרחים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">10</span><span class="en">Technology changes faster than laws and social norms. This theme is called:</span><span class="he">טכנולוגיה משתנה מהר יותר מחוקים ונורמות חברתיות. נושא זה נקרא:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) The dual-use problem</span><span class="he">א) בעיית השימוש הכפול</span></li>
+          <li data-correct="false"><span class="en">B) The Prometheus effect</span><span class="he">ב) אפקט פרומתאוס</span></li>
+          <li data-correct="true"><span class="en">C) The pace of change</span><span class="he">ג) קצב השינוי</span></li>
+          <li data-correct="false"><span class="en">D) The social contract lag</span><span class="he">ד) פיגור החוזה החברתי</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">11</span><span class="en">In what decade was ENIAC, the first digital computer, developed?</span><span class="he">באיזה עשור פותח ENIAC, המחשב הדיגיטלי הראשון?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) 1920–1930</span><span class="he">א) 1920–1930</span></li>
+          <li data-correct="false"><span class="en">B) 1960–1970</span><span class="he">ב) 1960–1970</span></li>
+          <li data-correct="true"><span class="en">C) 1940–1950</span><span class="he">ג) 1940–1950</span></li>
+          <li data-correct="false"><span class="en">D) 1890–1900</span><span class="he">ד) 1890–1900</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">12</span><span class="en">Which online communication structure preceded the Internet?</span><span class="he">איזו מבנה תקשורת מקוון קדם לאינטרנט?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Pentagon/Raytheon</span><span class="he">א) פנטגון/ריית'יאון</span></li>
+          <li data-correct="false"><span class="en">B) AT&amp;T</span><span class="he">ב) AT&amp;T</span></li>
+          <li data-correct="false"><span class="en">C) Sprint teletype services</span><span class="he">ג) שירותי טלטייפ של ספרינט</span></li>
+          <li data-correct="true"><span class="en">D) ARPANET</span><span class="he">ד) ARPANET</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">13</span><span class="en">Who established a test as a standard for measuring artificial intelligence?</span><span class="he">מי קבע מבחן כסטנדרט למדידת בינה מלאכותית?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Benedict Cumberbatch</span><span class="he">א) בנדיקט קמברבאץ'</span></li>
+          <li data-correct="false"><span class="en">B) John Searle</span><span class="he">ב) ג'ון סרל</span></li>
+          <li data-correct="true"><span class="en">C) Alan Turing</span><span class="he">ג) אלן טיורינג</span></li>
+          <li data-correct="false"><span class="en">D) Charles Babbage</span><span class="he">ד) צ'ארלס באבג'</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">14</span><span class="en">Which is NOT one of the themes that Baase explores in Gift of Fire?</span><span class="he">מה אינו אחד הנושאים שבייס חוקרת ב"מתנת האש"?</span></div>
+        <ul class="options">
+          <li data-correct="true"><span class="en">A) Tensions between military versus civilian rule over technology</span><span class="he">א) מתחים בין שליטה צבאית לאזרחית על טכנולוגיה</span></li>
+          <li data-correct="false"><span class="en">B) Looking at legal structures of old technologies to understand the new</span><span class="he">ב) בחינת המבנים המשפטיים של טכנולוגיות ישנות להבנת החדשות</span></li>
+          <li data-correct="false"><span class="en">C) Tradeoffs between rivaling concerns, such as between privacy and freedom of speech</span><span class="he">ג) פשרות בין אינטרסים מתחרים, כמו בין פרטיות לחופש ביטוי</span></li>
+          <li data-correct="false"><span class="en">D) Seeing perfection as a direction rather than as a goal</span><span class="he">ד) ראיית שלמות כיוון ולא כמטרה</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">15</span><span class="en">Act utilitarianism evaluates each action by:</span><span class="he">אוטיליטריזם מעשי מעריך כל פעולה לפי:</span></div>
+        <ul class="options">
+          <li data-correct="true"><span class="en">A) Calculating the net happiness produced in that specific instance</span><span class="he">א) חישוב האושר הנטו המיוצר במקרה הספציפי הזה</span></li>
+          <li data-correct="false"><span class="en">B) Following a rule that usually leads to good outcomes</span><span class="he">ב) מעקב אחר כלל שבדרך כלל מוביל לתוצאות טובות</span></li>
+          <li data-correct="false"><span class="en">C) Checking whether it conforms to a moral duty</span><span class="he">ג) בדיקה אם היא תואמת חובה מוסרית</span></li>
+          <li data-correct="false"><span class="en">D) Consulting community standards</span><span class="he">ד) התייעצות עם סטנדרטים קהילתיים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">16</span><span class="en">Which is NOT a negative right?</span><span class="he">מה אינו זכות שלילית?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) All of the other rights listed here are negative rights</span><span class="he">א) כל שאר הזכויות המוצגות כאן הן זכויות שליליות</span></li>
+          <li data-correct="false"><span class="en">B) Right to believe what you like</span><span class="he">ב) הזכות להאמין במה שאתה רוצה</span></li>
+          <li data-correct="false"><span class="en">C) Right to organize with others socially</span><span class="he">ג) הזכות להתאגד עם אחרים חברתית</span></li>
+          <li data-correct="true"><span class="en">D) Right to have government assist the least advantaged</span><span class="he">ד) הזכות שהממשלה תסייע לחלשים ביותר</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">17</span><span class="en">What does the book say about "free" web services like Google or Facebook?</span><span class="he">מה אומר הספר על שירותי אינטרנט "חינמיים" כמו גוגל או פייסבוק?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) They are truly free with no hidden costs</span><span class="he">א) הם חינמיים באמת ללא עלויות נסתרות</span></li>
+          <li data-correct="true"><span class="en">B) They are funded through advertising and user data collection</span><span class="he">ב) הם ממומנים דרך פרסום ואיסוף נתוני משתמשים</span></li>
+          <li data-correct="false"><span class="en">C) They are subsidized by government programs</span><span class="he">ג) הם מסובסדים על ידי תוכניות ממשלתיות</span></li>
+          <li data-correct="false"><span class="en">D) They are funded by subscription fees</span><span class="he">ד) הם ממומנים על ידי דמי מנוי</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">18</span><span class="en">Which of the following is NOT a criticism of consequentialism?</span><span class="he">מה מהבאים אינו ביקורת על קונסקוונציאליזם (אוטיליטריזם)?</span></div>
+        <ul class="options">
+          <li data-correct="true"><span class="en">A) One never reaches a final endpoint for evaluating results</span><span class="he">א) לעולם לא מגיעים לנקודת סיום להערכת תוצאות</span></li>
+          <li data-correct="false"><span class="en">B) Absolutism leads to exaggerated rigidity and literalism</span><span class="he">ב) אבסולוטיזם מוביל לנוקשות ופשטנות מוגזמות</span></li>
+          <li data-correct="false"><span class="en">C) Subjective views of consequences make objective assessments difficult</span><span class="he">ג) השקפות סובייקטיביות על תוצאות מקשות על הערכות אובייקטיביות</span></li>
+          <li data-correct="false"><span class="en">D) Focus on utility ignores the innate value of important things</span><span class="he">ד) התמקדות בתועלת מתעלמת מהערך המולד של דברים חשובים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">19</span><span class="en">Who is the main proponent of negative rights?</span><span class="he">מי הוא התומך הראשי בזכויות שליליות?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Immanuel Kant</span><span class="he">א) עמנואל קאנט</span></li>
+          <li data-correct="true"><span class="en">B) John Locke</span><span class="he">ב) ג'ון לוק</span></li>
+          <li data-correct="false"><span class="en">C) Jeremy Bentham</span><span class="he">ג) ג'רמי בנתהם</span></li>
+          <li data-correct="false"><span class="en">D) John Stuart Mill</span><span class="he">ד) ג'ון סטיוארט מיל</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">20</span><span class="en">Which of the following is NOT true?</span><span class="he">מה מהבאים אינו נכון?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Both John Stuart Mill and Jeremy Bentham were utilitarians</span><span class="he">א) הן ג'ון סטיוארט מיל והן ג'רמי בנתהם היו אוטיליטריסטים</span></li>
+          <li data-correct="false"><span class="en">B) Utilitarianism is a form of consequentialism</span><span class="he">ב) אוטיליטריזם הוא צורה של קונסקוונציאליזם</span></li>
+          <li data-correct="false"><span class="en">C) Deontology is a form of essentialism</span><span class="he">ג) דאונטולוגיה היא צורה של אסנציאליזם</span></li>
+          <li data-correct="true"><span class="en">D) Deontology interprets actions from an end point (by their outcomes)</span><span class="he">ד) דאונטולוגיה מפרשת פעולות מנקודת סיום (לפי תוצאותיהן)</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== CHAPTER 2 ===================== -->
+  <div class="chapter ch2">
+    <div class="chapter-header">
+      <span class="en">📗 Chapter 2 — Privacy</span>
+      <span class="he">📗 פרק 2 — פרטיות</span>
+    </div>
+
+    <div class="summary">
+      <h3><span class="en">Chapter Summary — Read This First</span><span class="he">סיכום הפרק — קרא קודם</span></h3>
+
+      <div class="summary-text en">
+        <p><strong>What is Privacy?</strong> The book defines privacy in three ways: (1) <em>Freedom from intrusion</em> — the right to be left alone; (2) <em>Control over personal information</em> — you decide who knows what about you; (3) <em>Freedom from surveillance</em> — not being tracked or monitored without consent.</p>
+        <br>
+        <p><strong>Four Categories of Privacy Risks:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Intentional/Institutional use:</strong> Governments and corporations intentionally collect data for law enforcement, marketing, or analysis.</li>
+          <li><strong>Unauthorized use by insiders:</strong> Employees or insiders misuse data they have access to.</li>
+          <li><strong>Data theft/leakage:</strong> Hackers or negligent data handling exposes personal information.</li>
+          <li><strong>Individual actions:</strong> People unknowingly compromise their own privacy (e.g., oversharing on social media).</li>
+        </ul>
+        <br>
+        <p><strong>Key Terms to Know:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Cookies:</strong> Files websites store on your computer to track your browsing activity.</li>
+          <li><strong>Secondary use:</strong> Using data for a purpose OTHER than the one it was collected for. Example: a doctor's office sharing your medical records with a marketing company.</li>
+          <li><strong>Data mining:</strong> Analyzing large datasets to find hidden patterns and generate new information.</li>
+          <li><strong>Invisible information gathering:</strong> Collecting data without the user's awareness.</li>
+        </ul>
+        <br>
+        <p><strong>The Fourth Amendment (1791):</strong> Part of the Bill of Rights. Protects citizens against "unreasonable searches and seizures." Requires warrants based on probable cause. Key landmark cases:</p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Olmstead v. United States (1928):</strong> Roy Olmstead, a bootlegger, was caught via telephone wiretaps. The Supreme Court (5–4 decision) ruled wiretaps did NOT violate the Fourth Amendment because no physical intrusion occurred. Only physical searches counted. This is the OLD, narrow view.</li>
+          <li><strong>Katz v. United States (1967):</strong> Charles Katz used a public phone booth to place bets. The FBI listened through a device attached to the outside of the booth (no physical entry). The Supreme Court reversed Olmstead — established the "reasonable expectation of privacy" test. The Fourth Amendment protects <em>people, not just places</em>. This is the MODERN standard still used today.</li>
+          <li><strong>USA PATRIOT Act (2001):</strong> Passed after the September 11, 2001 terrorist attacks. Significantly expanded government surveillance powers — allowed wider wiretapping, monitoring of internet communications, and access to business records. Critics argued it violated civil liberties and privacy rights.</li>
+          <li><strong>Electronic Communications Privacy Act (ECPA, 1986):</strong> Extended wiretapping protections to electronic data. However, it has been criticized as outdated for the modern internet era.</li>
+          <li><strong>Kyllo v. United States (2001):</strong> Police used thermal imaging to scan Kyllo's home without entering. Supreme Court ruled this WAS a search requiring a warrant. Protects against high-tech surveillance of the home.</li>
+          <li><strong>Smith v. Maryland (1979):</strong> Police recorded phone numbers dialed by Smith without a warrant ("pen register"). Court ruled NO Fourth Amendment violation — no reasonable expectation of privacy in numbers voluntarily shared with the phone company (<em>third-party doctrine</em>).</li>
+          <li><strong>United States v. Jones (2012):</strong> Police placed a GPS device on Jones's car without a warrant, tracked him 28 days. Supreme Court ruled unconstitutional search. Note: A <strong>Stingray device</strong> (a cell-site simulator that mimics a cell tower to intercept communications) is a similar surveillance tool used in cases like this.</li>
+          <li><strong>Riley v. California (2014):</strong> Police searched Riley's smartphone after arrest without a warrant. Supreme Court ruled UNANIMOUSLY: police need a warrant to search a cell phone. Digital data on phones deserves strong Fourth Amendment protection.</li>
+        </ul>
+        <br>
+        <p><strong>Key People on Privacy (Chapter 2):</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Samuel Warren &amp; Louis Brandeis (1890):</strong> Wrote the famous law review article "The Right to Privacy" — coined the phrase "the right to be let alone." Brandeis later became a Supreme Court Justice and wrote the dissent in Olmstead arguing wiretapping violated privacy.</li>
+          <li><strong>Mary Gardiner Jones:</strong> FTC commissioner who advocated strongly for <strong>consumer protection rights</strong> and privacy.</li>
+          <li><strong>Judge Richard Posner:</strong> Legal scholar who argued that <strong>no specific laws to protect privacy are necessary</strong> — the market and existing laws are sufficient.</li>
+          <li><strong>Judith Jarvis Thomson:</strong> Philosopher who argued privacy rights reduce to other more basic rights (property, bodily integrity).</li>
+          <li><strong>NSA &amp; AT&T (revealed ~2006):</strong> The National Security Agency illegitimately gathered information about American citizens through <strong>AT&T</strong>'s network — routing internet traffic through a secret room for surveillance.</li>
+          <li><strong>GAO (Government Accountability Office):</strong> Found the <strong>IRS (Internal Revenue Service)</strong> lacking compliance with privacy laws.</li>
+        </ul>
+        <br>
+        <p><strong>The three key aspects of privacy (and what is NOT one of them):</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li>✅ Freedom from intrusion</li>
+          <li>✅ Freedom from surveillance</li>
+          <li>✅ Control of information about oneself</li>
+          <li>❌ "Freedom from inaccurate collection" — NOT one of the three core aspects</li>
+        </ul>
+        <br>
+        <p><strong>Fair Information Principles (FIPs):</strong> A set of guidelines for ethical data handling:</p>
+        <ul style="margin:5px 0 0 20px;">
+          <li>Inform people when you collect their data (Notice)</li>
+          <li>Collect only what you need (Data minimization)</li>
+          <li>Allow people to opt out (Choice)</li>
+          <li>Keep data only as long as needed</li>
+          <li>Maintain accuracy of data</li>
+          <li>Protect security of data</li>
+        </ul>
+        <br>
+        <p><strong>Opt-in vs. Opt-out:</strong> Opt-in = you must say YES before your data is used (more protective). Opt-out = your data is used by DEFAULT unless you say no (less protective).</p>
+        <br>
+        <p><strong>US vs. EU:</strong> The European Union has much stricter privacy laws than the United States.</p>
+        <br>
+        <p><strong>Privacy Act of 1974:</strong> Passed after the Watergate scandal (1972–74) exposed massive government abuses. Established rules for Federal government databases — limits how the government can collect, use, and share personal data about citizens. Key provisions: agencies must inform people what data they hold; people can access and correct their records.</p>
+        <p style="margin-top:10px;"><strong>Fair Credit Reporting Act (FCRA, 1970):</strong> Regulates consumer credit reporting agencies. People have the right to see their credit reports and dispute errors.</p>
+        <p style="margin-top:10px;"><strong>HIPAA (Health Insurance Portability and Accountability Act, 1996):</strong> Protects the privacy of medical records. Requires healthcare providers to keep health information confidential and get patient consent before sharing it.</p>
+        <p style="margin-top:10px;"><strong>Children's Online Privacy Protection Act (COPPA, 1998):</strong> Requires parental consent before collecting personal information from children under 13 online.</p>
+      </div>
+
+      <div class="summary-text he">
+        <p><strong>מהי פרטיות?</strong> הספר מגדיר פרטיות בשלוש דרכים: (1) <em>חופש מהתערבות</em> — הזכות להישאר לבד; (2) <em>שליטה על מידע אישי</em> — אתה מחליט מי יודע מה עליך; (3) <em>חופש ממעקב</em> — לא להיות עקוב אחריך ללא הסכמה.</p>
+        <br>
+        <p><strong>ארבע קטגוריות של סיכוני פרטיות:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>שימוש מכוון/מוסדי:</strong> ממשלות ותאגידים אוספים מידע במכוון לאכיפת חוק, שיווק או ניתוח.</li>
+          <li><strong>שימוש לא מורשה על ידי גורמים פנימיים:</strong> עובדים או גורמים פנימיים מנצלים לרעה מידע שיש להם גישה אליו.</li>
+          <li><strong>גניבת/דליפת מידע:</strong> האקרים או טיפול רשלני במידע חושף מידע אישי.</li>
+          <li><strong>פעולות אישיות:</strong> אנשים פוגעים בפרטיותם ללא ידיעתם (למשל, שיתוף יתר ברשתות חברתיות).</li>
+        </ul>
+        <br>
+        <p><strong>מושגי מפתח:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>עוגיות (Cookies):</strong> קבצים שאתרים מאחסנים במחשבך כדי לעקוב אחר פעילות הגלישה שלך.</li>
+          <li><strong>שימוש משני:</strong> שימוש במידע למטרה שונה מזו שלשמה נאסף. דוגמה: מרפאה שמשתפת רשומות רפואיות שלך עם חברת שיווק.</li>
+          <li><strong>כריית נתונים (Data Mining):</strong> ניתוח מאגרי נתונים גדולים לאיתור דפוסים נסתרים ויצירת מידע חדש.</li>
+          <li><strong>איסוף מידע בלתי נראה:</strong> איסוף מידע ללא ידיעת המשתמש.</li>
+        </ul>
+        <br>
+        <p><strong>התיקון הרביעי לחוקה (1791):</strong> חלק מצו הזכויות. מגן על אזרחים מ"חיפושים ותפיסות בלתי סבירות." מחייב צווים המבוססים על עילה סבירה. פסקי דין מכוננים:</p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Olmstead נ' ארצות הברית (1928):</strong> רוי אולמסטד, מבריח אלכוהול, נתפס דרך האזנת סתר לטלפון. בית המשפט העליון (5–4) קבע שהאזנת הסתר לא הפרה את התיקון הרביעי כי לא הייתה חדירה פיזית. זהו הפרשנות הישנה והמצומצמת.</li>
+          <li><strong>Katz נ' ארצות הברית (1967):</strong> צ'ארלס קאץ השתמש בתא טלפון ציבורי להימורים. ה-FBI הקשיב דרך מכשיר חיצוני מחוץ לתא (ללא כניסה פיזית). בית המשפט העליון הפך את Olmstead — קבע מבחן "ציפייה סבירה לפרטיות." התיקון הרביעי מגן על <em>אנשים, לא רק על מקומות</em>. זהו הסטנדרט המודרני.</li>
+          <li><strong>חוק הפטריוט האמריקאי (PATRIOT Act, 2001):</strong> נחקק לאחר פיגועי ה-11 בספטמבר 2001. הרחיב משמעותית את סמכויות המעקב הממשלתיות. מבקרים טענו שהוא פגע בחירויות האזרח ובזכויות הפרטיות.</li>
+          <li><strong>חוק פרטיות התקשורת האלקטרונית (ECPA, 1986):</strong> הרחיב הגנות האזנת סתר לנתונים אלקטרוניים. עם זאת, הוא נתבקר כמיושן לעידן האינטרנט המודרני.</li>
+        </ul>
+        <br>
+        <p><strong>עקרונות מידע הוגן (FIPs):</strong> קבוצת קווים מנחים לטיפול אתי בנתונים:</p>
+        <ul style="margin:5px 0 0 20px;">
+          <li>הודע לאנשים כשאתה אוסף את המידע שלהם (הודעה)</li>
+          <li>אסוף רק מה שאתה צריך (מינימום נתונים)</li>
+          <li>אפשר לאנשים לבטל הסכמה (בחירה)</li>
+          <li>שמור מידע רק כל עוד נחוץ</li>
+          <li>שמור על דיוק המידע</li>
+          <li>הגן על אבטחת המידע</li>
+        </ul>
+        <br>
+        <p><strong>Opt-in לעומת Opt-out:</strong> Opt-in = חייב לומר כן לפני שנעשה שימוש במידע שלך (יותר הגנתי). Opt-out = המידע שלך נמצא בשימוש כברירת מחדל אלא אם אתה אומר לא (פחות הגנתי).</p>
+        <br>
+        <p><strong>ארה"ב לעומת האיחוד האירופי:</strong> לאיחוד האירופי יש חוקי פרטיות מחמירים הרבה יותר מאלה של ארצות הברית.</p>
+        <p style="margin-top:10px;"><strong>חוק פרטיות משנת 1974:</strong> נחקק לאחר שערוריית ווטרגייט (1972–74) חשפה ניצול לרעה ממשלתי. קבע כללים למאגרי נתונים ממשלתיים פדרליים.</p>
+        <p style="margin-top:10px;"><strong>HIPAA (חוק ניידות ואחריות ביטוח בריאות, 1996):</strong> מגן על פרטיות הרשומות הרפואיות. מחייב ספקי שירותי בריאות לשמור על סודיות המידע הרפואי.</p>
+        <p style="margin-top:10px;"><strong>COPPA (חוק הגנת פרטיות ילדים מקוונת, 1998):</strong> מחייב הסכמת הורים לפני איסוף מידע אישי מילדים מתחת לגיל 13 באינטרנט.</p>
+      </div>
+
+      <div class="key-terms">
+        <div class="term"><strong><span class="en">Secondary Use</span><span class="he">שימוש משני</span></strong><span class="en">Using data for a purpose other than what it was collected for</span><span class="he">שימוש במידע למטרה שונה מזו שלשמה נאסף</span></div>
+        <div class="term"><strong><span class="en">Cookies</span><span class="he">עוגיות</span></strong><span class="en">Files websites store on your computer to track you</span><span class="he">קבצים שאתרים מאחסנים כדי לעקוב אחריך</span></div>
+        <div class="term"><strong><span class="en">Katz v. US (1967)</span><span class="he">Katz נ' ארה"ב</span></strong><span class="en">Established "reasonable expectation of privacy"</span><span class="he">קבע "ציפייה סבירה לפרטיות"</span></div>
+        <div class="term"><strong><span class="en">Olmstead v. US (1928)</span><span class="he">Olmstead נ' ארה"ב</span></strong><span class="en">Wiretaps OK — no physical intrusion (OLD rule)</span><span class="he">האזנת סתר מותרת — אין חדירה פיזית (הכלל הישן)</span></div>
+        <div class="term"><strong><span class="en">Privacy Act of 1974</span><span class="he">חוק הפרטיות משנת 1974</span></strong><span class="en">Rules for Federal government databases</span><span class="he">כללים למאגרי נתונים ממשלתיים פדרליים</span></div>
+        <div class="term"><strong><span class="en">Opt-in vs. Opt-out</span><span class="he">הסכמה מפורשת לעומת ברירת מחדל</span></strong><span class="en">Opt-in = consent required; Opt-out = used by default</span><span class="he">Opt-in = נדרשת הסכמה; Opt-out = בשימוש כברירת מחדל</span></div>
+      </div>
+    </div>
+
+    <div class="questions">
+      <h3><span class="en">Practice Questions — Chapter 2</span><span class="he">שאלות אימון — פרק 2</span></h3>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">21</span><span class="en">Which is NOT one of the three key aspects of privacy?</span><span class="he">מה אינו אחד משלושת ההיבטים המרכזיים של פרטיות?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Freedom from intrusion</span><span class="he">א) חופש מהתערבות</span></li>
+          <li data-correct="false"><span class="en">B) Freedom from surveillance</span><span class="he">ב) חופש ממעקב</span></li>
+          <li data-correct="true"><span class="en">C) Freedom from inaccurate collection</span><span class="he">ג) חופש מאיסוף מידע לא מדויק</span></li>
+          <li data-correct="false"><span class="en">D) Control of information about oneself</span><span class="he">ד) שליטה על מידע על עצמך</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">22</span><span class="en">"Secondary use" of personal data refers to:</span><span class="he">"שימוש משני" במידע אישי מתייחס ל:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Using encrypted backup copies of data</span><span class="he">א) שימוש בעותקי גיבוי מוצפנים</span></li>
+          <li data-correct="true"><span class="en">B) Using personal info for a purpose other than the one it was collected for</span><span class="he">ב) שימוש במידע אישי למטרה שונה מזו שלשמה נאסף</span></li>
+          <li data-correct="false"><span class="en">C) Storing data in a secondary database for security</span><span class="he">ג) אחסון נתונים במאגר משני לצורכי אבטחה</span></li>
+          <li data-correct="false"><span class="en">D) Accessing data through a secondary account</span><span class="he">ד) גישה למידע דרך חשבון משני</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">23</span><span class="en">What are "cookies" in the context of internet privacy?</span><span class="he">מה הן "עוגיות" בהקשר של פרטיות באינטרנט?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Malware programs that steal passwords</span><span class="he">א) תוכנות זדוניות שגונבות סיסמאות</span></li>
+          <li data-correct="false"><span class="en">B) Encrypted user credentials</span><span class="he">ב) אישורי משתמש מוצפנים</span></li>
+          <li data-correct="true"><span class="en">C) Files that websites store on your computer to track activity</span><span class="he">ג) קבצים שאתרים מאחסנים במחשבך כדי לעקוב אחר פעילות</span></li>
+          <li data-correct="false"><span class="en">D) Government tracking programs installed on browsers</span><span class="he">ד) תוכנות מעקב ממשלתיות המותקנות בדפדפנים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">24</span><span class="en">In Olmstead v. United States (1928), the Supreme Court held that:</span><span class="he">ב-Olmstead נ' ארה"ב (1928), בית המשפט העליון קבע כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Wiretapping is always unconstitutional</span><span class="he">א) האזנת סתר היא תמיד בלתי חוקתית</span></li>
+          <li data-correct="true"><span class="en">B) Wiretaps did not violate the Fourth Amendment because no physical intrusion occurred</span><span class="he">ב) האזנת סתר לא הפרה את התיקון הרביעי מכיוון שלא הייתה חדירה פיזית</span></li>
+          <li data-correct="false"><span class="en">C) People have a reasonable expectation of privacy in phone conversations</span><span class="he">ג) לאנשים יש ציפייה סבירה לפרטיות בשיחות טלפון</span></li>
+          <li data-correct="false"><span class="en">D) The government must obtain a warrant before any surveillance</span><span class="he">ד) הממשלה חייבת לקבל צו לפני כל מעקב</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">25</span><span class="en">Which case reversed the Olmstead v. United States ruling?</span><span class="he">איזה פסק דין הפך את פסיקת Olmstead נ' ארצות הברית?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Kyllo v. United States</span><span class="he">א) Kyllo נ' ארה"ב</span></li>
+          <li data-correct="true"><span class="en">B) Katz v. United States</span><span class="he">ב) Katz נ' ארה"ב</span></li>
+          <li data-correct="false"><span class="en">C) U.S. v. Jones</span><span class="he">ג) ארה"ב נ' ג'ונס</span></li>
+          <li data-correct="false"><span class="en">D) U.S. v. Miller</span><span class="he">ד) ארה"ב נ' מילר</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">26</span><span class="en">The Privacy Act of 1974 primarily applies to:</span><span class="he">חוק הפרטיות משנת 1974 חל בעיקר על:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Private corporations collecting consumer data</span><span class="he">א) תאגידים פרטיים שאוספים נתוני צרכנים</span></li>
+          <li data-correct="true"><span class="en">B) Federal government databases</span><span class="he">ב) מאגרי נתונים של הממשלה הפדרלית</span></li>
+          <li data-correct="false"><span class="en">C) State governments only</span><span class="he">ג) ממשלות מדינה בלבד</span></li>
+          <li data-correct="false"><span class="en">D) All organizations with more than 500 employees</span><span class="he">ד) כל ארגון עם יותר מ-500 עובדים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">27</span><span class="en">Which is NOT a Fair Information Principle?</span><span class="he">מה אינו עיקרון מידע הוגן (Fair Information Principle)?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Offer a way for people to opt out from mailing lists and secondary uses</span><span class="he">א) הצע דרך לאנשים לבטל הסכמה לרשימות תפוצה ושימושים משניים</span></li>
+          <li data-correct="false"><span class="en">B) Inform people when you collect information about them and how you use it</span><span class="he">ב) הודע לאנשים כשאתה אוסף מידע עליהם וכיצד אתה משתמש בו</span></li>
+          <li data-correct="false"><span class="en">C) Maintain accuracy of data; provide a way for people to access and correct their data</span><span class="he">ג) שמור על דיוק הנתונים; ספק דרך לאנשים לגשת ולתקן את הנתונים שלהם</span></li>
+          <li data-correct="true"><span class="en">D) Keep data seven years if related to legal matters; three years if not</span><span class="he">ד) שמור נתונים שבע שנים אם קשורים לענינים משפטיים; שלוש שנים אם לא</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">28</span><span class="en">Data mining is best described as:</span><span class="he">כריית נתונים (Data Mining) מתוארת בצורה הטובה ביותר כ:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Stealing personal data through cyberattacks</span><span class="he">א) גניבת מידע אישי דרך מתקפות סייבר</span></li>
+          <li data-correct="false"><span class="en">B) Physically extracting data from hard drives</span><span class="he">ב) חילוץ פיזי של נתונים מכוננים קשיחים</span></li>
+          <li data-correct="true"><span class="en">C) Searching and analyzing large datasets to find patterns and develop new information</span><span class="he">ג) חיפוש וניתוח מאגרי נתונים גדולים לאיתור דפוסים ופיתוח מידע חדש</span></li>
+          <li data-correct="false"><span class="en">D) Creating false data to protect real user identities</span><span class="he">ד) יצירת נתונים כוזבים להגנה על זהויות משתמשים אמיתיות</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">29</span><span class="en">An "opt-out" system means:</span><span class="he">מערכת "opt-out" פירושה:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Users must give explicit permission before their data is used</span><span class="he">א) משתמשים חייבים לתת רשות מפורשת לפני שנעשה שימוש במידע שלהם</span></li>
+          <li data-correct="true"><span class="en">B) Data is used by default unless the user specifically requests otherwise</span><span class="he">ב) נעשה שימוש במידע כברירת מחדל אלא אם המשתמש מבקש אחרת</span></li>
+          <li data-correct="false"><span class="en">C) Users can never withdraw consent once given</span><span class="he">ג) משתמשים לעולם לא יכולים לבטל הסכמה לאחר שניתנה</span></li>
+          <li data-correct="false"><span class="en">D) Data collection is entirely voluntary</span><span class="he">ד) איסוף נתונים הוא לחלוטין וולונטרי</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">30</span><span class="en">The Fourth Amendment protects citizens against:</span><span class="he">התיקון הרביעי מגן על אזרחים מפני:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) All government laws restricting personal behavior</span><span class="he">א) כל חוקי הממשלה המגבילים התנהגות אישית</span></li>
+          <li data-correct="true"><span class="en">B) Unreasonable searches and seizures; requires warrants based on probable cause</span><span class="he">ב) חיפושים ותפיסות בלתי סבירות; מחייב צווים המבוססים על עילה סבירה</span></li>
+          <li data-correct="false"><span class="en">C) Any form of government surveillance whatsoever</span><span class="he">ג) כל צורה של מעקב ממשלתי</span></li>
+          <li data-correct="false"><span class="en">D) Private companies collecting personal data</span><span class="he">ד) חברות פרטיות שאוספות נתונים אישיים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">31</span><span class="en">Which is an example of "invisible information gathering"?</span><span class="he">מה הוא דוגמה ל"איסוף מידע בלתי נראה"?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) A survey you knowingly complete online</span><span class="he">א) סקר שאתה ממלא במודע באינטרנט</span></li>
+          <li data-correct="false"><span class="en">B) A medical form you sign at a doctor's office</span><span class="he">ב) טופס רפואי שאתה חותם עליו אצל רופא</span></li>
+          <li data-correct="true"><span class="en">C) A website tracking your browsing behavior through cookies without your knowledge</span><span class="he">ג) אתר שעוקב אחר התנהגות הגלישה שלך דרך עוגיות ללא ידיעתך</span></li>
+          <li data-correct="false"><span class="en">D) A government census you fill out voluntarily</span><span class="he">ד) מפקד אוכלוסין ממשלתי שאתה ממלא וולונטרית</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">32</span><span class="en">The book contrasts U.S. privacy laws with EU laws by noting that:</span><span class="he">הספר משווה את חוקי הפרטיות האמריקאיים לחוקי האיחוד האירופי ומציין כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) The U.S. has stricter privacy protections than the EU</span><span class="he">א) לארה"ב יש הגנות פרטיות מחמירות יותר מהאיחוד האירופי</span></li>
+          <li data-correct="true"><span class="en">B) EU laws are generally stricter regarding personal data protection</span><span class="he">ב) חוקי האיחוד האירופי מחמירים בדרך כלל יותר בנוגע להגנת נתונים אישיים</span></li>
+          <li data-correct="false"><span class="en">C) Both regions have identical privacy frameworks</span><span class="he">ג) לשני האזורים יש מסגרות פרטיות זהות</span></li>
+          <li data-correct="false"><span class="en">D) The EU has no formal privacy laws</span><span class="he">ד) לאיחוד האירופי אין חוקי פרטיות רשמיים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">33</span><span class="en">The East German Stasi files example is used in the book to illustrate:</span><span class="he">הדוגמה של קבצי שטאזי מגרמניה המזרחית משמשת בספר להמחיש:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) The benefits of government surveillance for public safety</span><span class="he">א) יתרונות המעקב הממשלתי לבטיחות הציבור</span></li>
+          <li data-correct="true"><span class="en">B) The extreme dangers of mass government surveillance on individual privacy</span><span class="he">ב) הסכנות הקיצוניות של מעקב ממשלתי המוני על פרטיות הפרט</span></li>
+          <li data-correct="false"><span class="en">C) How data can be used to benefit citizens</span><span class="he">ג) כיצד ניתן להשתמש במידע לטובת האזרחים</span></li>
+          <li data-correct="false"><span class="en">D) Why technology companies should share data with governments</span><span class="he">ד) מדוע חברות טכנולוגיה צריכות לשתף מידע עם ממשלות</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">34</span><span class="en">Which approach best protects user privacy when a company wants to use customer data for marketing?</span><span class="he">איזה גישה מגנה בצורה הטובה ביותר על פרטיות המשתמש כשחברה רוצה להשתמש בנתוני לקוחות לשיווק?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Opt-out — use data unless customer objects</span><span class="he">א) Opt-out — השתמש במידע אלא אם הלקוח מתנגד</span></li>
+          <li data-correct="true"><span class="en">B) Opt-in — only use data if customer explicitly consents</span><span class="he">ב) Opt-in — השתמש במידע רק אם הלקוח נותן הסכמה מפורשת</span></li>
+          <li data-correct="false"><span class="en">C) No notice — use data freely without informing customers</span><span class="he">ג) ללא הודעה — השתמש במידע בחופשיות ללא הודעה ללקוחות</span></li>
+          <li data-correct="false"><span class="en">D) Secondary use — apply data for any profitable purpose</span><span class="he">ד) שימוש משני — השתמש במידע לכל מטרה רווחית</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">35</span><span class="en">The principle "collect only the data needed for the stated purpose" is known as:</span><span class="he">העיקרון "אסוף רק את הנתונים הדרושים למטרה המוצהרת" ידוע בשם:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Notice/Awareness</span><span class="he">א) הודעה/מודעות</span></li>
+          <li data-correct="false"><span class="en">B) Security safeguards</span><span class="he">ב) אמצעי אבטחה</span></li>
+          <li data-correct="true"><span class="en">C) Data minimization</span><span class="he">ג) מינימום נתונים</span></li>
+          <li data-correct="false"><span class="en">D) Enforcement</span><span class="he">ד) אכיפה</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">36</span><span class="en">Which of these is a technology-based approach to protecting privacy?</span><span class="he">מה מהבאים הוא גישה מבוססת טכנולוגיה להגנה על פרטיות?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Filing a lawsuit after data is misused</span><span class="he">א) הגשת תביעה לאחר שנעשה שימוש לרעה במידע</span></li>
+          <li data-correct="false"><span class="en">B) Lobbying Congress for new privacy legislation</span><span class="he">ב) לחץ על הקונגרס לחקיקת פרטיות חדשה</span></li>
+          <li data-correct="true"><span class="en">C) Using privacy-enhancing technologies (PETs) like encryption and anonymizers</span><span class="he">ג) שימוש בטכנולוגיות משפרות פרטיות (PETs) כמו הצפנה ואנונימייזרים</span></li>
+          <li data-correct="false"><span class="en">D) Signing petitions against data brokers</span><span class="he">ד) חתימה על עצומות נגד מתווכי נתונים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">37</span><span class="en">Which category of privacy risk involves individuals unknowingly compromising their own privacy?</span><span class="he">איזה קטגוריה של סיכון פרטיות כוללת יחידים הפוגעים בפרטיותם ללא ידיעתם?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Intentional/Institutional use</span><span class="he">א) שימוש מכוון/מוסדי</span></li>
+          <li data-correct="false"><span class="en">B) Unauthorized use by insiders</span><span class="he">ב) שימוש לא מורשה על ידי גורמים פנימיים</span></li>
+          <li data-correct="false"><span class="en">C) Data theft and leakage</span><span class="he">ג) גניבה ודליפת נתונים</span></li>
+          <li data-correct="true"><span class="en">D) Individual actions (e.g., oversharing on social media)</span><span class="he">ד) פעולות אישיות (למשל, שיתוף יתר ברשתות חברתיות)</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">38</span><span class="en">Where did the NSA illegitimately gather information about American citizens?</span><span class="he">מאיפה ה-NSA אסף מידע באופן בלתי לגיטימי על אזרחים אמריקאים?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) The Real ID Act Database</span><span class="he">א) מאגר נתונים של חוק ה-Real ID</span></li>
+          <li data-correct="false"><span class="en">B) The Social Security Administration</span><span class="he">ב) ממשל הביטוח הלאומי</span></li>
+          <li data-correct="false"><span class="en">C) The Foreign Intelligence Surveillance Agency</span><span class="he">ג) סוכנות המעקב של מודיעין חוץ</span></li>
+          <li data-correct="true"><span class="en">D) AT&amp;T</span><span class="he">ד) AT&amp;T</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">39</span><span class="en">Where was a Stingray device used?</span><span class="he">היכן נעשה שימוש במכשיר Stingray?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Kyllo v. United States case</span><span class="he">א) תיק Kyllo נ' ארה"ב</span></li>
+          <li data-correct="false"><span class="en">B) Riley v. California case</span><span class="he">ב) תיק Riley נ' קליפורניה</span></li>
+          <li data-correct="true"><span class="en">C) US v. Jones case</span><span class="he">ג) תיק ארה"ב נ' ג'ונס</span></li>
+          <li data-correct="false"><span class="en">D) Stingray was not used in any of these cases</span><span class="he">ד) Stingray לא נעשה בו שימוש באף אחד מהתיקים הללו</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">40</span><span class="en">The key challenge in applying the Fourth Amendment to modern digital surveillance is that:</span><span class="he">האתגר המרכזי ביישום התיקון הרביעי על מעקב דיגיטלי מודרני הוא ש:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) There are too many laws protecting government agencies</span><span class="he">א) יש יותר מדי חוקים המגנים על סוכנויות ממשלתיות</span></li>
+          <li data-correct="false"><span class="en">B) Citizens no longer have any expectation of privacy</span><span class="he">ב) לאזרחים אין עוד כל ציפייה לפרטיות</span></li>
+          <li data-correct="true"><span class="en">C) Digital surveillance can access personal info without physical intrusion, challenging traditional warrant requirements</span><span class="he">ג) מעקב דיגיטלי יכול לגשת למידע אישי ללא חדירה פיזית, מה שמאתגר את דרישות הצו המסורתיות</span></li>
+          <li data-correct="false"><span class="en">D) The Fourth Amendment was repealed by the Patriot Act</span><span class="he">ד) התיקון הרביעי בוטל על ידי חוק הפטריוט</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">41</span><span class="en">The USA PATRIOT Act is relevant to Chapter 2's discussion because it:</span><span class="he">חוק הפטריוט האמריקאי רלוונטי לדיון בפרק 2 כי הוא:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Strengthened privacy protections after 9/11</span><span class="he">א) חיזק את הגנות הפרטיות לאחר 11 בספטמבר</span></li>
+          <li data-correct="true"><span class="en">B) Expanded government surveillance powers, raising concerns about civil liberties and privacy</span><span class="he">ב) הרחיב את סמכויות המעקב הממשלתיות, מה שהעלה חששות לגבי חירויות אזרחיות ופרטיות</span></li>
+          <li data-correct="false"><span class="en">C) Required all companies to delete personal data after 1 year</span><span class="he">ג) חייב את כל החברות למחוק נתונים אישיים לאחר שנה</span></li>
+          <li data-correct="false"><span class="en">D) Banned the use of cookies on government websites</span><span class="he">ד) אסר על שימוש בעוגיות באתרי ממשלה</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">42</span><span class="en">Who argued that no specific laws to protect privacy are necessary?</span><span class="he">מי טען שאין צורך בחוקים ספציפיים להגנת פרטיות?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Judith Jarvis Thomson</span><span class="he">א) ג'ודית ג'רוויס תומסון</span></li>
+          <li data-correct="false"><span class="en">B) Warren &amp; Brandeis</span><span class="he">ב) וורן ובראנדייס</span></li>
+          <li data-correct="false"><span class="en">C) Mary Gardiner Jones</span><span class="he">ג) מרי גרדינר ג'ונס</span></li>
+          <li data-correct="true"><span class="en">D) Judge Richard Posner</span><span class="he">ד) שופט ריצ'רד פוזנר</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">43</span><span class="en">Who advocated for consumer protection rights regarding privacy?</span><span class="he">מי תמך בזכויות הגנת הצרכן בנוגע לפרטיות?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) William &amp; Brandeis</span><span class="he">א) וויליאם ובראנדייס</span></li>
+          <li data-correct="true"><span class="en">B) Mary Gardiner Jones</span><span class="he">ב) מרי גרדינר ג'ונס</span></li>
+          <li data-correct="false"><span class="en">C) Judith Jarvis Thomson</span><span class="he">ג) ג'ודית ג'רוויס תומסון</span></li>
+          <li data-correct="false"><span class="en">D) Judge Richard Posner</span><span class="he">ד) שופט ריצ'רד פוזנר</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">44</span><span class="en">Which is most consistent with the "opt-in" principle from Fair Information Practices?</span><span class="he">מה מהבאים עולה בקנה אחד עם עיקרון ה"opt-in" מעקרונות המידע ההוגן?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) A website that uses your data unless you uncheck a pre-checked box</span><span class="he">א) אתר המשתמש במידע שלך אלא אם תבטל סימון קופסה מסומנת מראש</span></li>
+          <li data-correct="true"><span class="en">B) A healthcare provider asking for explicit written consent before sharing medical records</span><span class="he">ב) ספק בריאות המבקש הסכמה כתובה מפורשת לפני שיתוף רשומות רפואיות</span></li>
+          <li data-correct="false"><span class="en">C) A social media platform sharing your data with advertisers by default</span><span class="he">ג) פלטפורמת מדיה חברתית המשתפת את הנתונים שלך עם מפרסמים כברירת מחדל</span></li>
+          <li data-correct="false"><span class="en">D) A data broker that allows you to request removal of your data</span><span class="he">ד) מתווך נתונים המאפשר לך לבקש הסרת הנתונים שלך</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">45</span><span class="en">The book's "cycle of problems and solutions" theme in Chapter 2 suggests that:</span><span class="he">נושא "מחזור הבעיות והפתרונות" בפרק 2 מרמז כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Privacy problems have been permanently solved by modern law</span><span class="he">א) בעיות פרטיות נפתרו לצמיתות על ידי החוק המודרני</span></li>
+          <li data-correct="false"><span class="en">B) Technology always creates more problems than solutions</span><span class="he">ב) הטכנולוגיה תמיד יוצרת יותר בעיות מפתרונות</span></li>
+          <li data-correct="true"><span class="en">C) Solutions to privacy problems (laws, technology, market forces) often create new challenges requiring further solutions</span><span class="he">ג) פתרונות לבעיות פרטיות (חוקים, טכנולוגיה, כוחות שוק) לעיתים קרובות יוצרים אתגרים חדשים הדורשים פתרונות נוספים</span></li>
+          <li data-correct="false"><span class="en">D) Privacy cannot be protected in the digital age</span><span class="he">ד) לא ניתן להגן על פרטיות בעידן הדיגיטלי</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== CHAPTER 3 ===================== -->
+  <div class="chapter ch3">
+    <div class="chapter-header">
+      <span class="en">📙 Chapter 3 — Freedom of Speech</span>
+      <span class="he">📙 פרק 3 — חופש הביטוי</span>
+    </div>
+
+    <div class="summary">
+      <h3><span class="en">Chapter Summary — Read This First</span><span class="he">סיכום הפרק — קרא קודם</span></h3>
+
+      <div class="summary-text en">
+        <p><strong>The First Amendment:</strong> Protects freedom of speech, press, religion, and assembly. <em>Critical rule: It only restricts GOVERNMENT censorship — it does NOT apply to private companies.</em> So Twitter/Facebook can remove content; the government generally cannot.</p>
+        <br>
+        <p><strong>Three Types of Media — Different Levels of Protection:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Print media</strong> (newspapers, books): HIGHEST protection — virtually no government regulation allowed.</li>
+          <li><strong>Broadcast media</strong> (TV, radio): LESS protection — uses public airwaves, so government (FCC) can regulate.</li>
+          <li><strong>Common carriers</strong> (phone, postal): Must carry all content without discrimination.</li>
+          <li><strong>Interactive computer services</strong> (websites): Treated more like print — high protection.</li>
+        </ul>
+        <br>
+        <p><strong>What the First Amendment does NOT protect:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li>Incitement to imminent violence</li>
+          <li>True threats against specific people</li>
+          <li>Obscenity (material that meets the 3-part legal test)</li>
+          <li>Child pornography involving real minors</li>
+          <li>Libel (false statements of fact that damage reputation)</li>
+        </ul>
+        <br>
+        <p><strong>The Three Internet Censorship Laws (KNOW THESE!):</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>CDA (Communications Decency Act, 1996):</strong> Part of the Telecommunications Act of 1996. Made indecent material available to minors a federal crime online. Case: <em>Reno v. ACLU (1997)</em> — the Supreme Court unanimously struck it down as UNCONSTITUTIONAL. Reason: too vague, too broad, didn't use the least restrictive means to protect children. Attorney General Janet Reno defended it; the ACLU challenged it.</li>
+          <li><strong>COPA (Child Online Protection Act, 1998):</strong> Narrower than CDA — targeted only commercial websites selling content "harmful to minors" by community standards. Challenged by ACLU. Courts struck it down multiple times; it officially died in 2009. Reason: "community standards" would force the whole internet to comply with the most conservative local standards — chilling effect.</li>
+          <li><strong>CIPA (Children's Internet Protection Act, 2000):</strong> Required filtering software in schools and libraries receiving E-rate federal funding. Case: <em>United States v. American Library Association (2003)</em> — Supreme Court (6–3) UPHELD it. Reason: conditioning funding is less restrictive than criminal law. Libraries can disable filters for adult researchers.</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>Telecommunications Act of 1996:</strong> Major overhaul of U.S. communications law. Deregulated the telecom industry. Included both the CDA (struck down) and Section 230 (upheld).</p>
+        <p style="margin-top:10px;"><strong>Key First Amendment Cases:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Reno v. ACLU (1997):</strong> Supreme Court strikes down CDA — first major internet free speech case. Internet receives same high protection as print media.</li>
+          <li><strong>Ashcroft v. ACLU (2004):</strong> Supreme Court strikes down COPA — ruled filtering software is a less restrictive alternative.</li>
+          <li><strong>United States v. American Library Association (2003):</strong> Supreme Court upholds CIPA — libraries can be required to use filters as condition of federal funding.</li>
+          <li><strong>Brandenburg v. Ohio (1969):</strong> Established the modern standard for incitement — speech is only unprotected if it is directed to producing imminent lawless action AND likely to produce such action.</li>
+        </ul>
+        <br>
+        <p><strong>Section 230:</strong> "No provider or user of an interactive computer service shall be treated as the publisher" of user-generated content. This protects platforms like YouTube and Facebook from being liable for what users post.</p>
+        <br>
+        <p><strong>Obscenity — The 3-Part Test (Miller v. California, 1973):</strong> In <strong>Miller v. California</strong>, the Supreme Court established the three-part test for obscenity. Material is legally obscene if ALL THREE are true: (1) it depicts sexual (or excretory) acts in a patently offensive manner, appealing to prurient interest as judged by a <strong>reasonable person using community standards</strong>; (2) it depicts sexual acts whose depiction is specifically prohibited by state law; (3) it lacks serious literary, artistic, social, political, or scientific value. Note: "depiction counter to the national standard of obscenity" is NOT one of the three parts.</p>
+        <br>
+        <p><strong>Anonymity:</strong> The Supreme Court has protected anonymous speech. Positives: protects whistleblowers, dissidents, political speech. Negatives: enables harassment, fraud, illegal activity.</p>
+        <br>
+        <p><strong>Net Neutrality:</strong> The principle that ISPs must treat all internet traffic equally. Regulatory approach: mandate equal treatment by law. Market approach: let competition between ISPs produce good outcomes without mandates.</p>
+        <br>
+        <p><strong>Global Censorship:</strong> Some countries control the internet backbone to block content. Companies like Google faced dilemmas operating in countries like China: comply with censorship (some access) or refuse (no access).</p>
+        <br>
+        <p><strong>Spam &amp; CAN-SPAM Act (2003):</strong> Regulates commercial email. Provisions it DOES require: valid mail header info with return address/phone number, no deceptive subject lines, opt-out provisions. <strong>NOT a provision: "messages must be clustered in send attempts of no more than 100 per message"</strong> — that is NOT in the CAN-SPAM Act.</p>
+        <br>
+        <p><strong>Famous Leaks — Match These (real exam question!):</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Chelsea Manning:</strong> U.S. Army soldier who leaked Iraq and Afghanistan war videos of shooting incidents (and diplomatic cables) to WikiLeaks.</li>
+          <li><strong>Edward Snowden:</strong> NSA contractor who leaked records showing NSA was spying on U.S. citizens (and world leaders). Fled to Russia.</li>
+          <li><strong>Climategate (2009):</strong> Leaked emails from climate scientists at University of East Anglia showing access to research information was deliberately denied — raised questions about scientific transparency.</li>
+          <li><strong>Panama Papers (2016):</strong> Massive leak from law firm Mossack Fonseca — information about more than a hundred heads-of-state storing investments in offshore companies to hide wealth.</li>
+        </ul>
+        <br>
+        <p><strong>Net Neutrality &amp; FCC:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Neutral practice = treating all Internet traffic the same.</strong> Non-neutral practices: excluding content based on content, tiered service, zero-rating.</li>
+          <li><strong>FCC (Federal Communications Commission):</strong> According to a 2015 interpretation of the Communications Act of 1934, the <strong>FCC</strong> has authority to regulate broadband Internet (not the FTC or the President).</li>
+        </ul></p>
+        <br>
+        <p><strong>Least Restrictive Means:</strong> Any law that restricts speech must do so using the method that interferes with speech as little as possible. This is why the CDA and COPA failed — content filtering (CIPA approach) is less restrictive.</p>
+      </div>
+
+      <div class="summary-text he">
+        <p><strong>התיקון הראשון לחוקה:</strong> מגן על חופש הביטוי, העיתונות, הדת וההתאספות. <em>כלל קריטי: הוא מגביל רק צנזורה ממשלתית — הוא לא חל על חברות פרטיות.</em> לכן טוויטר/פייסבוק יכולים להסיר תוכן; הממשלה בדרך כלל לא יכולה.</p>
+        <br>
+        <p><strong>שלושה סוגי מדיה — רמות הגנה שונות:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>מדיה מודפסת</strong> (עיתונים, ספרים): ההגנה הגבוהה ביותר — כמעט ולא מותרת רגולציה ממשלתית.</li>
+          <li><strong>מדיה משודרת</strong> (טלוויזיה, רדיו): פחות הגנה — משתמש בגלי אוויר ציבוריים, אז הממשלה (FCC) יכולה לווסת.</li>
+          <li><strong>מוביל משותף</strong> (טלפון, דואר): חייב להעביר את כל התוכן ללא אפליה.</li>
+          <li><strong>שירותי מחשוב אינטראקטיביים</strong> (אתרים): מטופלים יותר כמו מדיה מודפסת — הגנה גבוהה.</li>
+        </ul>
+        <br>
+        <p><strong>מה התיקון הראשון לא מגן עליו:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li>הסתה לאלימות מיידית</li>
+          <li>איומים אמיתיים על אנשים ספציפיים</li>
+          <li>תוכן מגונה (חומר שעומד במבחן המשפטי בן 3 החלקים)</li>
+          <li>פורנוגרפיית ילדים הכוללת קטינים אמיתיים</li>
+          <li>לשון הרע (הצהרות שקריות שפוגעות במוניטין)</li>
+        </ul>
+        <br>
+        <p><strong>שלושת חוקי הצנזורה באינטרנט (חייבים לדעת!):</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>CDA (חוק הנימוס בתקשורת, 1996):</strong> חלק מחוק הטלקומוניקציה של 1996. הפך חומר לא הולם הזמין לקטינים לעבירה פדרלית. פסק דין: <em>Reno נ' ACLU (1997)</em> — בית המשפט העליון פסל אותו פה אחד כ<strong>בלתי חוקתי</strong>. עמום מדי, רחב מדי, לא השתמש באמצעים הפחות מגבילים. עורך הדין הכללי ג'נט רנו הגן עליו; ACLU ערערה.</li>
+          <li><strong>COPA (חוק הגנת ילדים מקוונים, 1998):</strong> מצומצם יותר מה-CDA — התמקד רק באתרים מסחריים המוכרים תוכן "מזיק לקטינים" לפי סטנדרטים קהילתיים. נפסל פעמים רבות; מת רשמית ב-2009. הוראת "סטנדרטים קהילתיים" הייתה מגבילה את כל האינטרנט לסטנדרטים של הקהילה השמרנית ביותר.</li>
+          <li><strong>CIPA (חוק הגנת ילדים באינטרנט, 2000):</strong> חייב תוכנת סינון בבתי ספר וספריות המקבלים מימון E-rate פדרלי. פסק דין: <em>ארצות הברית נ' איגוד הספריות האמריקאי (2003)</em> — בית המשפט העליון (6–3) <strong>אישר אותו</strong>. התניית מימון היא פחות מגבילה מאשר חוק פלילי.</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>פסקי דין מרכזיים של התיקון הראשון:</strong></p>
+        <ul style="margin:5px 0 0 20px;">
+          <li><strong>Reno נ' ACLU (1997):</strong> בית המשפט העליון פוסל את ה-CDA — תקדים גדול לחופש ביטוי באינטרנט. לאינטרנט יש אותה הגנה גבוהה כמו מדיה מודפסת.</li>
+          <li><strong>Ashcroft נ' ACLU (2004):</strong> בית המשפט העליון פוסל את ה-COPA — קבע שתוכנת סינון היא חלופה פחות מגבילה.</li>
+          <li><strong>Brandenburg נ' אוהיו (1969):</strong> קבע את הסטנדרט המודרני להסתה — דיבור לא מוגן רק אם הוא מכוון לייצור פעולה בלתי חוקית מיידית וסביר שיייצר כזו.</li>
+        </ul>
+        <br>
+        <p><strong>סעיף 230:</strong> "שום ספק או משתמש של שירות מחשוב אינטראקטיבי לא יטופל כמו מוציא לאור" של תוכן שנוצר על ידי משתמשים. זה מגן על פלטפורמות כמו יוטיוב ופייסבוק מאחריות על מה שמשתמשים מפרסמים.</p>
+        <br>
+        <p><strong>מגונה — המבחן בן 3 החלקים:</strong> חומר הוא מגונה מבחינה משפטית אם: (1) הוא מתאר מעשים מיניים המפרים חוק מדינה; (2) הוא פוגעני בבירור לפי סטנדרטים קהילתיים; (3) הוא חסר ערך ספרותי, אמנותי, פוליטי או מדעי. כל שלושת התנאים חייבים להתקיים.</p>
+        <br>
+        <p><strong>אנונימיות:</strong> בית המשפט העליון הגן על דיבור אנונימי. יתרונות: מגן על מדווחים, מתנגדים, דיבור פוליטי. חסרונות: מאפשר הטרדה, הונאה, פעילות בלתי חוקית.</p>
+        <br>
+        <p><strong>נייטרליות הרשת:</strong> העיקרון לפיו ספקי אינטרנט חייבים לטפל בכל תעבורת האינטרנט באופן שווה. גישה רגולטורית: הטיל שוויון על פי חוק. גישת שוק: תחרות בין ספקים תייצר תוצאות טובות ללא כפייה.</p>
+        <br>
+        <p><strong>ספאם וחוק CAN-SPAM:</strong> חוק ה-CAN-SPAM מווסת דואר אלקטרוני מסחרי — מחייב אפשרויות ביטול הסכמה ושורות נושא כנות. הוא לא אוסר על כל הספאם.</p>
+      </div>
+
+      <div class="key-terms">
+        <div class="term"><strong><span class="en">CDA (1996)</span><span class="he">CDA (1996)</span></strong><span class="en">Struck down — too broad, not least restrictive means</span><span class="he">נפסל — רחב מדי, לא האמצעי הפחות מגביל</span></div>
+        <div class="term"><strong><span class="en">COPA (1998)</span><span class="he">COPA (1998)</span></strong><span class="en">Struck down — community standards problem</span><span class="he">נפסל — בעיית הסטנדרטים הקהילתיים</span></div>
+        <div class="term"><strong><span class="en">CIPA (2000)</span><span class="he">CIPA (2000)</span></strong><span class="en">UPHELD — conditions funding, not criminal penalties</span><span class="he">אושר — מתנה מימון, לא עונשים פליליים</span></div>
+        <div class="term"><strong><span class="en">Section 230</span><span class="he">סעיף 230</span></strong><span class="en">Platforms not liable for user-generated content</span><span class="he">פלטפורמות לא אחראיות לתוכן משתמשים</span></div>
+        <div class="term"><strong><span class="en">Net Neutrality</span><span class="he">נייטרליות הרשת</span></strong><span class="en">All internet traffic treated equally by ISPs</span><span class="he">כל תעבורת האינטרנט מטופלת שווה על ידי ספקים</span></div>
+        <div class="term"><strong><span class="en">Least Restrictive Means</span><span class="he">האמצעים הפחות מגבילים</span></strong><span class="en">Speech laws must interfere as little as possible</span><span class="he">חוקי ביטוי חייבים להפריע כמה שפחות</span></div>
+      </div>
+    </div>
+
+    <div class="questions">
+      <h3><span class="en">Practice Questions — Chapter 3</span><span class="he">שאלות אימון — פרק 3</span></h3>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">46</span><span class="en">Which of the following statements about the First Amendment is NOT true?</span><span class="he">מה מהטענות הבאות על התיקון הראשון אינה נכונה?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) In its application, advocating illegal acts is usually considered legal</span><span class="he">א) ביישומו, תמיכה במעשים בלתי חוקיים נחשבת בדרך כלל חוקית</span></li>
+          <li data-correct="false"><span class="en">B) It is a restriction on the power of government</span><span class="he">ב) הוא הגבלה על כוח הממשלה</span></li>
+          <li data-correct="false"><span class="en">C) It covers spoken and written words, pictures, art, and other forms of expression</span><span class="he">ג) הוא מכסה מילים מדוברות וכתובות, תמונות, אמנות וצורות ביטוי אחרות</span></li>
+          <li data-correct="true"><span class="en">D) It restricts the power of individuals or private businesses</span><span class="he">ד) הוא מגביל את כוח היחידים או העסקים הפרטיים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">47</span><span class="en">The CDA of 1996 was ruled largely unconstitutional because:</span><span class="he">ה-CDA משנת 1996 נפסל בעיקרו כבלתי חוקתי כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Congress had no authority to regulate the internet</span><span class="he">א) לקונגרס לא הייתה סמכות לווסת את האינטרנט</span></li>
+          <li data-correct="true"><span class="en">B) It was too vague, overly broad, and did not use the least restrictive means</span><span class="he">ב) הוא היה עמום מדי, רחב מדי, ולא השתמש באמצעים הפחות מגבילים</span></li>
+          <li data-correct="false"><span class="en">C) It violated the Fourth Amendment's privacy protections</span><span class="he">ג) הוא הפר את הגנות הפרטיות של התיקון הרביעי</span></li>
+          <li data-correct="false"><span class="en">D) It was superseded by COPA before courts could rule</span><span class="he">ד) הוא הוחלף על ידי COPA לפני שבתי המשפט יכלו לפסוק</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">48</span><span class="en">Section 230 of the Telecommunications Act protects online platforms by:</span><span class="he">סעיף 230 של חוק הטלקומוניקציה מגן על פלטפורמות מקוונות על ידי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Requiring them to remove all offensive content</span><span class="he">א) חיוב הסרת כל תוכן פוגעני</span></li>
+          <li data-correct="false"><span class="en">B) Making platforms responsible for all user posts</span><span class="he">ב) הפיכת פלטפורמות לאחראיות על כל הפרסומים</span></li>
+          <li data-correct="true"><span class="en">C) Stating they shall not be treated as publishers of user-generated content</span><span class="he">ג) קביעה שלא יטופלו כמו מוציאים לאור של תוכן משתמשים</span></li>
+          <li data-correct="false"><span class="en">D) Granting platforms immunity from all laws</span><span class="he">ד) מתן חסינות לפלטפורמות מכל החוקים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">49</span><span class="en">COPA was struck down primarily because:</span><span class="he">COPA נפסל בעיקר כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) It was too narrow to protect children effectively</span><span class="he">א) הוא היה מצומצם מדי להגנה אפקטיבית על ילדים</span></li>
+          <li data-correct="true"><span class="en">B) The "community standards" provision would restrict the entire country to the most conservative community's standards</span><span class="he">ב) הוראת "סטנדרטים קהילתיים" הייתה מגבילה את כל המדינה לסטנדרטים של הקהילה השמרנית ביותר</span></li>
+          <li data-correct="false"><span class="en">C) Congress lacked jurisdiction over commercial websites</span><span class="he">ג) לקונגרס לא הייתה סמכות שיפוט על אתרים מסחריים</span></li>
+          <li data-correct="false"><span class="en">D) It only targeted non-commercial websites</span><span class="he">ד) הוא התמקד רק באתרים לא מסחריים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">50</span><span class="en">CIPA was upheld by the Supreme Court because:</span><span class="he">CIPA אושר על ידי בית המשפט העליון כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) It imposed criminal penalties on individuals</span><span class="he">א) הוא הטיל עונשים פליליים על יחידים</span></li>
+          <li data-correct="false"><span class="en">B) It was limited to private schools</span><span class="he">ב) הוא היה מוגבל לבתי ספר פרטיים</span></li>
+          <li data-correct="true"><span class="en">C) It conditioned federal funding rather than imposing criminal penalties — less restrictive</span><span class="he">ג) הוא התנה מימון פדרלי ולא הטיל עונשים פליליים — פחות מגביל</span></li>
+          <li data-correct="false"><span class="en">D) It banned all internet access in schools</span><span class="he">ד) הוא אסר על כל גישה לאינטרנט בבתי ספר</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">51</span><span class="en">Which was NOT established in the three-part guideline to determine whether material is obscene under the law by Miller v. California?</span><span class="he">מה לא נקבע במבחן שלושת החלקים לקביעה אם חומר מגונה לפי פסיקת Miller נ' California?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) It depicts sexual (or excretory) acts in a patently offensive manner, appealing to prurient interest as judged by a reasonable person using community standards</span><span class="he">א) הוא מתאר מעשים מיניים (או הפרשה) בצורה פוגענית בוטה, פונה לעניין תאוותני כפי שנשפט על ידי אדם סביר בסטנדרטים קהילתיים</span></li>
+          <li data-correct="false"><span class="en">B) It depicts sexual (or excretory) acts whose depiction is specifically prohibited by state law</span><span class="he">ב) הוא מתאר מעשים מיניים (או הפרשה) שתיאורם אסור במפורש בחוק מדינה</span></li>
+          <li data-correct="false"><span class="en">C) It has no serious literary, artistic, social, political, or scientific value</span><span class="he">ג) אין לו ערך ספרותי, אמנותי, חברתי, פוליטי או מדעי רציני</span></li>
+          <li data-correct="true"><span class="en">D) It depicts sexual acts whose depiction is counter to the national standard of obscenity</span><span class="he">ד) הוא מתאר מעשים מיניים שתיאורם מנוגד לסטנדרט הלאומי של מגונות</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">52</span><span class="en">Which of the following does the First Amendment NOT protect?</span><span class="he">מה מהבאים התיקון הראשון לא מגן עליו?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Offensive political opinions</span><span class="he">א) דעות פוליטיות פוגעניות</span></li>
+          <li data-correct="false"><span class="en">B) Anonymous political speech</span><span class="he">ב) דיבור פוליטי אנונימי</span></li>
+          <li data-correct="true"><span class="en">C) Incitement to imminent violence</span><span class="he">ג) הסתה לאלימות מיידית</span></li>
+          <li data-correct="false"><span class="en">D) Commercial advertising (with some restrictions)</span><span class="he">ד) פרסום מסחרי (עם כמה הגבלות)</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">53</span><span class="en">Anonymous speech online is:</span><span class="he">דיבור אנונימי מקוון הוא:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Never protected by the Constitution</span><span class="he">א) לעולם לא מוגן על ידי החוקה</span></li>
+          <li data-correct="false"><span class="en">B) Only protected in academic contexts</span><span class="he">ב) מוגן רק בהקשרים אקדמיים</span></li>
+          <li data-correct="true"><span class="en">C) Constitutionally protected and serves important social purposes like protecting dissent</span><span class="he">ג) מוגן חוקתית ומשרת מטרות חברתיות חשובות כמו הגנה על מחאה</span></li>
+          <li data-correct="false"><span class="en">D) Protected only if the speaker is a public figure</span><span class="he">ד) מוגן רק אם הדובר הוא דמות ציבורית</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">54</span><span class="en">What does "net neutrality" mean?</span><span class="he">מה פירושה "נייטרליות הרשת"?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) The internet should have no content restrictions whatsoever</span><span class="he">א) לאינטרנט לא צריכות להיות הגבלות תוכן כלל</span></li>
+          <li data-correct="false"><span class="en">B) ISPs can charge different rates for different types of content</span><span class="he">ב) ספקי אינטרנט יכולים לגבות תעריפים שונים עבור סוגי תוכן שונים</span></li>
+          <li data-correct="true"><span class="en">C) All internet traffic must be treated equally by ISPs, without discrimination</span><span class="he">ג) כל תעבורת האינטרנט חייבת להיות מטופלת באופן שווה על ידי ספקים, ללא אפליה</span></li>
+          <li data-correct="false"><span class="en">D) The government should control all internet infrastructure</span><span class="he">ד) הממשלה צריכה לשלוט בכל תשתית האינטרנט</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">55</span><span class="en">The "least restrictive means" doctrine means that:</span><span class="he">עיקרון "האמצעים הפחות מגבילים" אומר כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) The government should restrict as much speech as possible to protect citizens</span><span class="he">א) הממשלה צריכה להגביל כמה שיותר ביטוי כדי להגן על אזרחים</span></li>
+          <li data-correct="true"><span class="en">B) Any law restricting speech must interfere as little as possible while achieving its goal</span><span class="he">ב) כל חוק המגביל ביטוי חייב להפריע כמה שפחות תוך השגת מטרתו</span></li>
+          <li data-correct="false"><span class="en">C) Only the most dangerous speech can be restricted</span><span class="he">ג) רק ביטוי המסוכן ביותר יכול להיות מוגבל</span></li>
+          <li data-correct="false"><span class="en">D) Speech restrictions require a unanimous Supreme Court vote</span><span class="he">ד) הגבלות ביטוי דורשות הצבעת פה אחד של בית המשפט העליון</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">56</span><span class="en">Which is a NEGATIVE application of online anonymity?</span><span class="he">מה הוא שימוש שלילי באנונימיות מקוונת?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Protecting a whistleblower from retaliation</span><span class="he">א) הגנה על מדווח מנקמה</span></li>
+          <li data-correct="false"><span class="en">B) Enabling political dissidents to speak freely</span><span class="he">ב) אפשרות למתנגדים פוליטיים לדבר בחופשיות</span></li>
+          <li data-correct="true"><span class="en">C) Facilitating harassment, fraud, and distribution of illegal content</span><span class="he">ג) הקלת הטרדה, הונאה והפצת תוכן בלתי חוקי</span></li>
+          <li data-correct="false"><span class="en">D) Allowing minority opinions to be expressed without fear</span><span class="he">ד) אפשרות לדעות מיעוט להתבטא ללא פחד</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">57</span><span class="en">Which was NOT a provision of the CAN-SPAM Act?</span><span class="he">מה לא היה הוראה של חוק ה-CAN-SPAM?</span></div>
+        <ul class="options">
+          <li data-correct="true"><span class="en">A) Commercial messages must be clustered in send attempts of no more than 100 per message</span><span class="he">א) הודעות מסחריות חייבות להיות מקובצות בניסיונות שליחה של לא יותר מ-100 לכל הודעה</span></li>
+          <li data-correct="false"><span class="en">B) Commercial messages must include valid mail header information with a valid return address or phone number</span><span class="he">ב) הודעות מסחריות חייבות לכלול מידע כותרת דואר תקף עם כתובת חזרה תקפה או מספר טלפון</span></li>
+          <li data-correct="false"><span class="en">C) Deceptive subject lines are prohibited</span><span class="he">ג) שורות נושא מטעות אסורות</span></li>
+          <li data-correct="false"><span class="en">D) Commercial messages must include opt-out provisions</span><span class="he">ד) הודעות מסחריות חייבות לכלול הוראות ביטול הסכמה</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">58</span><span class="en">Internet censorship in authoritarian countries often involves:</span><span class="he">צנזורת אינטרנט במדינות אוטוריטריות לעיתים קרובות כוללת:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Requiring all users to verify identity before posting</span><span class="he">א) דרישה מכל המשתמשים לאמת זהות לפני פרסום</span></li>
+          <li data-correct="true"><span class="en">B) Government control of the internet backbone infrastructure to block content at national borders</span><span class="he">ב) שליטה ממשלתית בתשתית עמוד השדרה של האינטרנט לחסימת תוכן בגבולות לאומיים</span></li>
+          <li data-correct="false"><span class="en">C) Using spam filters to block political content</span><span class="he">ג) שימוש בפילטרי ספאם לחסימת תוכן פוליטי</span></li>
+          <li data-correct="false"><span class="en">D) Enforcing copyright law to restrict access to sites</span><span class="he">ד) אכיפת דיני זכויות יוצרים להגבלת גישה לאתרים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">59</span><span class="en">Print media receives the MOST First Amendment protection because:</span><span class="he">מדיה מודפסת מקבלת את ההגנה הגדולה ביותר של התיקון הראשון כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) It is more important to democracy than digital media</span><span class="he">א) היא חשובה יותר לדמוקרטיה ממדיה דיגיטלית</span></li>
+          <li data-correct="true"><span class="en">B) It does not use public resources (airwaves) that justify government regulation</span><span class="he">ב) היא לא משתמשת במשאבים ציבוריים (גלי אוויר) המצדיקים רגולציה ממשלתית</span></li>
+          <li data-correct="false"><span class="en">C) Print audiences are more mature and need less protection</span><span class="he">ג) קוראי מדיה מודפסת בוגרים יותר וזקוקים לפחות הגנה</span></li>
+          <li data-correct="false"><span class="en">D) Print companies lobby more effectively in Congress</span><span class="he">ד) חברות מדיה מודפסת מבצעות לוביינג יעיל יותר בקונגרס</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">60</span><span class="en">Which of the three categories of media has the strongest protection from the First Amendment?</span><span class="he">לאיזה מהקטגוריות של מדיה יש את ההגנה החזקה ביותר מהתיקון הראשון?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Common carriers (telephone, telegraph, and the postal system)</span><span class="he">א) מוביל משותף (טלפון, טלגרף ומערכת הדואר)</span></li>
+          <li data-correct="false"><span class="en">B) All three categories are protected equally</span><span class="he">ב) כל שלוש הקטגוריות מוגנות באופן שווה</span></li>
+          <li data-correct="false"><span class="en">C) Broadcast (television and radio)</span><span class="he">ג) שידור (טלוויזיה ורדיו)</span></li>
+          <li data-correct="true"><span class="en">D) Print media (newspaper, books, magazines, and pamphlets)</span><span class="he">ד) מדיה מודפסת (עיתון, ספרים, מגזינים וחוברות)</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">61</span><span class="en">Which of the following is a "neutral" practice consistent with Net Neutrality?</span><span class="he">מה מהבאים הוא פרקטיקה "ניטרלית" התואמת את נייטרליות הרשת?</span></div>
+        <ul class="options">
+          <li data-correct="true"><span class="en">A) Treating all Internet traffic the same</span><span class="he">א) טיפול בכל תעבורת האינטרנט באופן שווה</span></li>
+          <li data-correct="false"><span class="en">B) Excluding content based upon the content itself</span><span class="he">ב) אי-הכלת תוכן על פי התוכן עצמו</span></li>
+          <li data-correct="false"><span class="en">C) Tiered service (fast lanes for paying companies)</span><span class="he">ג) שירות מדורג (מסלולים מהירים לחברות משלמות)</span></li>
+          <li data-correct="false"><span class="en">D) Zero-rating (exempting certain apps from data caps)</span><span class="he">ד) אפס-דירוג (פטור אפליקציות מסוימות ממגבלות נתונים)</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">62</span><span class="en">The book's statement about "sexting" among minors is that:</span><span class="he">הצהרת הספר על "סקסטינג" בקרב קטינים היא כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) It is protected speech under the First Amendment</span><span class="he">א) זהו ביטוי מוגן לפי התיקון הראשון</span></li>
+          <li data-correct="false"><span class="en">B) It is only illegal when adults send images to minors</span><span class="he">ב) זה בלתי חוקי רק כשמבוגרים שולחים תמונות לקטינים</span></li>
+          <li data-correct="true"><span class="en">C) Minors who create and share explicit images of themselves may face child pornography charges — an unintended legal consequence</span><span class="he">ג) קטינים שיוצרים ומשתפים תמונות מפורשות של עצמם עלולים לעמוד בפני אישומי פורנוגרפיית ילדים — תוצאה משפטית לא מכוונת</span></li>
+          <li data-correct="false"><span class="en">D) Sexting is not addressed by current law</span><span class="he">ד) סקסטינג אינו מטופל על ידי החוק הנוכחי</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">63</span><span class="en">Content filtering in schools is presented as which type of solution?</span><span class="he">סינון תוכן בבתי ספר מוצג כאיזה סוג פתרון?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) A government censorship tool</span><span class="he">א) כלי צנזורה ממשלתי</span></li>
+          <li data-correct="true"><span class="en">B) A less restrictive alternative to criminal law that can protect children without banning speech outright</span><span class="he">ב) חלופה פחות מגבילה לחוק הפלילי שיכולה להגן על ילדים מבלי לאסור ביטוי לחלוטין</span></li>
+          <li data-correct="false"><span class="en">C) Completely ineffective and not worth implementing</span><span class="he">ג) לחלוטין לא יעיל ולא שווה יישום</span></li>
+          <li data-correct="false"><span class="en">D) Required by the First Amendment</span><span class="he">ד) נדרש על ידי התיקון הראשון</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">64</span><span class="en">Which Act was NOT ruled unconstitutional?</span><span class="he">איזה חוק לא נפסל כבלתי חוקתי?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) All of these Acts were ruled unconstitutional</span><span class="he">א) כל החוקים האלה נפסלו כבלתי חוקתיים</span></li>
+          <li data-correct="false"><span class="en">B) The Communications Decency Act</span><span class="he">ב) חוק הנימוס בתקשורת (CDA)</span></li>
+          <li data-correct="false"><span class="en">C) The Child Online Protection Act</span><span class="he">ג) חוק הגנת ילדים מקוונים (COPA)</span></li>
+          <li data-correct="true"><span class="en">D) The Children's Internet Protection Act (CIPA)</span><span class="he">ד) חוק הגנת ילדים באינטרנט (CIPA)</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num">65</span><span class="en">Who has the authority to regulate broadband Internet, according to a 2015 interpretation of the Communications Act of 1934?</span><span class="he">למי יש סמכות לווסת אינטרנט בפס רחב, לפי פרשנות 2015 של חוק התקשורת משנת 1934?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) The Federal Trade Commission</span><span class="he">א) הוועדה הפדרלית למסחר (FTC)</span></li>
+          <li data-correct="false"><span class="en">B) The Free Basics program</span><span class="he">ב) תוכנית Free Basics</span></li>
+          <li data-correct="false"><span class="en">C) The sitting President of the United States</span><span class="he">ג) הנשיא המכהן של ארצות הברית</span></li>
+          <li data-correct="true"><span class="en">D) The Federal Communications Commission (FCC)</span><span class="he">ד) הוועדה הפדרלית לתקשורת (FCC)</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== MIXED REVIEW ===================== -->
+  <div class="chapter ch4">
+    <div class="chapter-header">
+      <span class="en">🔁 Mixed Review — All Three Chapters (Questions 66–80)</span>
+      <span class="he">🔁 חזרה מעורבת — כל שלושת הפרקים (שאלות 66–80)</span>
+    </div>
+    <div class="questions">
+      <h3><span class="en">Cross-Chapter Practice Questions</span><span class="he">שאלות אימון חוצות פרקים</span></h3>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">66</span><span class="en">A company collects your email at checkout and uses it for unrelated marketing. This is:</span><span class="he">חברה שאוספת את המייל שלך בקופה ומשתמשת בו לשיווק לא קשור. זה:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) A First Amendment violation</span><span class="he">א) הפרה של התיקון הראשון</span></li>
+          <li data-correct="true"><span class="en">B) Secondary use of personal data</span><span class="he">ב) שימוש משני במידע אישי</span></li>
+          <li data-correct="false"><span class="en">C) A Fourth Amendment violation</span><span class="he">ג) הפרה של התיקון הרביעי</span></li>
+          <li data-correct="false"><span class="en">D) A deontological ethical obligation</span><span class="he">ד) חובה אתית דאונטולוגית</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">67</span><span class="en">A utilitarian evaluates a surveillance law by asking:</span><span class="he">אוטיליטריסט מעריך חוק מעקב על ידי שאלת:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Does it follow an absolute moral rule?</span><span class="he">א) האם הוא עוקב אחר כלל מוסרי מוחלט?</span></li>
+          <li data-correct="true"><span class="en">B) Does it produce more overall benefit than harm?</span><span class="he">ב) האם הוא מייצר יותר תועלת כוללת מנזק?</span></li>
+          <li data-correct="false"><span class="en">C) Does it respect natural rights?</span><span class="he">ג) האם הוא מכבד זכויות טבעיות?</span></li>
+          <li data-correct="false"><span class="en">D) Does it conform to community standards?</span><span class="he">ד) האם הוא תואם סטנדרטים קהילתיים?</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">68</span><span class="en">A Kantian evaluates whether to break a privacy law by asking:</span><span class="he">קאנטיאני מעריך אם לשבור חוק פרטיות על ידי שאלת:</span></div>
+        <ul class="options">
+          <li data-correct="true"><span class="en">A) Could I will everyone to break this law? Is it universalizable?</span><span class="he">א) האם הייתי יכול לרצות שכולם ישברו את החוק הזה? האם זה ניתן לאוניברסליזציה?</span></li>
+          <li data-correct="false"><span class="en">B) Will breaking this law produce the most happiness?</span><span class="he">ב) האם שבירת החוק הזה תייצר את האושר הגדול ביותר?</span></li>
+          <li data-correct="false"><span class="en">C) Did the community consent to this law?</span><span class="he">ג) האם הקהילה הסכימה לחוק הזה?</span></li>
+          <li data-correct="false"><span class="en">D) What would a virtuous person do?</span><span class="he">ד) מה יעשה אדם מוסרי?</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">69</span><span class="en">Which law was upheld because it conditioned funding rather than imposing criminal penalties?</span><span class="he">איזה חוק אושר כי הוא התנה מימון ולא הטיל עונשים פליליים?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) CDA</span><span class="he">א) CDA</span></li>
+          <li data-correct="false"><span class="en">B) COPA</span><span class="he">ב) COPA</span></li>
+          <li data-correct="true"><span class="en">C) CIPA</span><span class="he">ג) CIPA</span></li>
+          <li data-correct="false"><span class="en">D) CAN-SPAM Act</span><span class="he">ד) חוק CAN-SPAM</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">70</span><span class="en">All of these illustrate the "dual nature of technology" theme EXCEPT:</span><span class="he">כל אלה ממחישים את נושא "הטבע הכפול של הטכנולוגיה" חוץ מ:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) GPS helps navigation but can enable stalking</span><span class="he">א) GPS עוזר לניווט אבל יכול לאפשר מעקב</span></li>
+          <li data-correct="false"><span class="en">B) Anonymity protects dissidents but enables criminals</span><span class="he">ב) אנונימיות מגנה על מתנגדים אבל מאפשרת לפושעים</span></li>
+          <li data-correct="false"><span class="en">C) Encryption protects communication but hides criminal activity</span><span class="he">ג) הצפנה מגנה על תקשורת אבל מסתירה פעילות פלילית</span></li>
+          <li data-correct="true"><span class="en">D) The printing press was completely replaced by digital media</span><span class="he">ד) הדפוס הוחלף לחלוטין על ידי מדיה דיגיטלית</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">71</span><span class="en">Which case is most relevant to challenges of digital surveillance and the Fourth Amendment?</span><span class="he">איזה פסק דין רלוונטי ביותר לאתגרי המעקב הדיגיטלי והתיקון הרביעי?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Olmstead — it allowed all surveillance</span><span class="he">א) Olmstead — הוא אפשר כל מעקב</span></li>
+          <li data-correct="true"><span class="en">B) Katz — it established "reasonable expectation of privacy" beyond physical intrusion</span><span class="he">ב) Katz — הוא קבע "ציפייה סבירה לפרטיות" מעבר לחדירה פיזית</span></li>
+          <li data-correct="false"><span class="en">C) Reno v. ACLU — it struck down the CDA</span><span class="he">ג) Reno נ' ACLU — הוא פסל את ה-CDA</span></li>
+          <li data-correct="false"><span class="en">D) Katz and Olmstead say the same thing</span><span class="he">ד) Katz ו-Olmstead אומרים את אותו דבר</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">72</span><span class="en">The book frames regulation of technology as challenging because:</span><span class="he">הספר מסגיר את רגולציית הטכנולוגיה כמאתגרת כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Politicians don't care about technology issues</span><span class="he">א) לפוליטיקאים לא אכפת מנושאי טכנולוגיה</span></li>
+          <li data-correct="false"><span class="en">B) Technology companies always lobby against all regulation</span><span class="he">ב) חברות טכנולוגיה תמיד מגייסות נגד כל רגולציה</span></li>
+          <li data-correct="true"><span class="en">C) Technology changes faster than laws and social norms can adapt</span><span class="he">ג) הטכנולוגיה משתנה מהר יותר ממה שחוקים ונורמות חברתיות יכולים להתאים את עצמם</span></li>
+          <li data-correct="false"><span class="en">D) There are too many countries with different laws</span><span class="he">ד) יש יותר מדי מדינות עם חוקים שונים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">73</span><span class="en">A natural rights argument against mandatory national ID cards would say:</span><span class="he">טיעון זכויות טבעיות נגד כרטיסי זיהוי לאומיים חובה יאמר:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) A national ID would cost too much to implement</span><span class="he">א) כרטיס זהות לאומי יעלה יותר מדי ליישום</span></li>
+          <li data-correct="true"><span class="en">B) Forcing citizens to carry ID violates their natural right to liberty and freedom from government intrusion</span><span class="he">ב) כפיית אזרחים לשאת תעודת זהות מפרה את זכותם הטבעית לחירות וחופש מהתערבות ממשלתית</span></li>
+          <li data-correct="false"><span class="en">C) Most citizens prefer not to carry additional documents</span><span class="he">ג) רוב האזרחים מעדיפים לא לשאת מסמכים נוספים</span></li>
+          <li data-correct="false"><span class="en">D) A national ID would not effectively prevent crime anyway</span><span class="he">ד) כרטיס זהות לאומי לא ימנע פשע ביעילות בכל מקרה</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">74</span><span class="en">The difference between the CDA and COPA is that COPA was:</span><span class="he">ההבדל בין CDA ל-COPA הוא ש-COPA היה:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Broader and applied to all websites</span><span class="he">א) רחב יותר וחל על כל האתרים</span></li>
+          <li data-correct="true"><span class="en">B) Narrower — targeting only commercial websites and using "community standards" criteria</span><span class="he">ב) מצומצם יותר — התמקד רק באתרים מסחריים ושימש קריטריוני "סטנדרטים קהילתיים"</span></li>
+          <li data-correct="false"><span class="en">C) Upheld as constitutional (unlike the CDA)</span><span class="he">ג) אושר כחוקתי (בניגוד ל-CDA)</span></li>
+          <li data-correct="false"><span class="en">D) Focused on spam rather than indecent content</span><span class="he">ד) התמקד בספאם ולא בתוכן לא הולם</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">75</span><span class="en">An ISP slows down competitor streaming services while prioritizing its own content. This violates:</span><span class="he">ספק אינטרנט מאט שירותי סטרימינג של מתחרים תוך מתן עדיפות לתוכן שלו. זה מפר:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Secondary use principles</span><span class="he">א) עקרונות שימוש משני</span></li>
+          <li data-correct="false"><span class="en">B) The First Amendment</span><span class="he">ב) התיקון הראשון</span></li>
+          <li data-correct="true"><span class="en">C) Net neutrality</span><span class="he">ג) נייטרליות הרשת</span></li>
+          <li data-correct="false"><span class="en">D) The Privacy Act of 1974</span><span class="he">ד) חוק הפרטיות משנת 1974</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">76</span><span class="en">Which ethical framework most strongly supports an absolute prohibition on selling user data regardless of benefits?</span><span class="he">איזו מסגרת אתית תומכת בחוזקה ביותר באיסור מוחלט על מכירת נתוני משתמשים ללא קשר ליתרונות?</span></div>
+        <ul class="options">
+          <li data-correct="true"><span class="en">A) Deontological (Kantian) ethics</span><span class="he">א) אתיקה דאונטולוגית (קאנטיאנית)</span></li>
+          <li data-correct="false"><span class="en">B) Act utilitarianism</span><span class="he">ב) אוטיליטריזם מעשי</span></li>
+          <li data-correct="false"><span class="en">C) Rule utilitarianism</span><span class="he">ג) אוטיליטריזם כללי</span></li>
+          <li data-correct="false"><span class="en">D) Social contract theory</span><span class="he">ד) תיאוריית החוזה החברתי</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">77</span><span class="en">Which leak involved records of NSA spying on U.S. citizens?</span><span class="he">איזה דליפה כללה רשומות על מעקב NSA אחר אזרחים אמריקאים?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Panama Papers</span><span class="he">א) מסמכי פנמה</span></li>
+          <li data-correct="true"><span class="en">B) Edward Snowden</span><span class="he">ב) אדוארד סנודן</span></li>
+          <li data-correct="false"><span class="en">C) Climategate</span><span class="he">ג) קלימטגייט</span></li>
+          <li data-correct="false"><span class="en">D) Chelsea Manning</span><span class="he">ד) צ'לסי מאנינג</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">78</span><span class="en">The overarching theme connecting Chapters 1–3 of A Gift of Fire is:</span><span class="he">הנושא הכולל המחבר את פרקים 1–3 של "מתנת האש" הוא:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) Technology is inherently harmful and should be heavily regulated</span><span class="he">א) טכנולוגיה מזיקה מטבעה וצריכה להיות מווסתת בכבדות</span></li>
+          <li data-correct="false"><span class="en">B) The government should have unlimited authority to control technology</span><span class="he">ב) לממשלה צריכה להיות סמכות בלתי מוגבלת לשלוט בטכנולוגיה</span></li>
+          <li data-correct="true"><span class="en">C) Computing technology creates powerful benefits and serious risks requiring careful ethical, legal, and social analysis</span><span class="he">ג) טכנולוגיית מחשוב יוצרת יתרונות חזקים וסיכונים רציניים הדורשים ניתוח אתי, משפטי וחברתי זהיר</span></li>
+          <li data-correct="false"><span class="en">D) Individual privacy is always more important than national security</span><span class="he">ד) פרטיות אישית תמיד חשובה יותר מביטחון לאומי</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">79</span><span class="en">A Kantian would say that data collection without user knowledge is wrong because:</span><span class="he">קאנטיאני יאמר שאיסוף נתונים ללא ידיעת המשתמש הוא שגוי כי:</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) It usually produces bad outcomes for society</span><span class="he">א) זה בדרך כלל מייצר תוצאות רעות לחברה</span></li>
+          <li data-correct="false"><span class="en">B) Most people dislike being tracked</span><span class="he">ב) רוב האנשים לא אוהבים שעוקבים אחריהם</span></li>
+          <li data-correct="true"><span class="en">C) You could not universalize the rule "deceive everyone when collecting their data" — it violates the categorical imperative</span><span class="he">ג) לא יכולת לאוניברסליז את הכלל "רמה את כולם כשאתה אוסף את המידע שלהם" — זה מפר את הציווי הקטגורי</span></li>
+          <li data-correct="false"><span class="en">D) It violates the social contract between companies and users</span><span class="he">ד) זה מפר את החוזה החברתי בין חברות למשתמשים</span></li>
+        </ul>
+      </div>
+
+      <div class="question">
+        <div class="question-text"><span class="q-num" style="background:#bf360c;">80</span><span class="en">Which correctly matches the law to its outcome?</span><span class="he">מה מתאים נכון בין החוק לתוצאתו?</span></div>
+        <ul class="options">
+          <li data-correct="false"><span class="en">A) CDA — upheld; COPA — struck down; CIPA — struck down</span><span class="he">א) CDA — אושר; COPA — נפסל; CIPA — נפסל</span></li>
+          <li data-correct="false"><span class="en">B) CDA — struck down; COPA — upheld; CIPA — struck down</span><span class="he">ב) CDA — נפסל; COPA — אושר; CIPA — נפסל</span></li>
+          <li data-correct="true"><span class="en">C) CDA — struck down; COPA — struck down; CIPA — upheld</span><span class="he">ג) CDA — נפסל; COPA — נפסל; CIPA — אושר</span></li>
+          <li data-correct="false"><span class="en">D) All three were struck down as unconstitutional</span><span class="he">ד) כל שלושתם נפסלו כבלתי חוקתיים</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== ANSWER KEY ===================== -->
+  <div class="answer-key">
+    <h2><span class="en">Answer Key</span><span class="he">מפתח תשובות</span></h2>
+    <div class="answer-grid">
+      <div class="answer-cell"><div class="num">1</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">2</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">3</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">4</div><div class="ans">A</div></div>
+      <div class="answer-cell"><div class="num">5</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">6</div><div class="ans">D</div></div>
+      <div class="answer-cell"><div class="num">7</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">8</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">9</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">10</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">11</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">12</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">13</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">14</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">15</div><div class="ans">A</div></div>
+      <div class="answer-cell"><div class="num">16</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">17</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">18</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">19</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">20</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">21</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">22</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">23</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">24</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">25</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">26</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">27</div><div class="ans">A</div></div>
+      <div class="answer-cell"><div class="num">28</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">29</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">30</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">31</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">32</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">33</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">34</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">35</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">36</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">37</div><div class="ans">D</div></div>
+      <div class="answer-cell"><div class="num">38</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">39</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">40</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">41</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">42</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">43</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">44</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">45</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">46</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">47</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">48</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">49</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">50</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">51</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">52</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">53</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">54</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">55</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">56</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">57</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">58</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">59</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">60</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">61</div><div class="ans">A</div></div>
+      <div class="answer-cell"><div class="num">62</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">63</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">64</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">65</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">66</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">67</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">68</div><div class="ans">A</div></div>
+      <div class="answer-cell"><div class="num">69</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">70</div><div class="ans">D</div></div>
+      <div class="answer-cell"><div class="num">71</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">72</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">73</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">74</div><div class="ans">B</div></div>
+      <div class="answer-cell"><div class="num">75</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">76</div><div class="ans">A</div></div>
+      <div class="answer-cell"><div class="num">77</div><div class="ans">D</div></div>
+      <div class="answer-cell"><div class="num">78</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">79</div><div class="ans">C</div></div>
+      <div class="answer-cell"><div class="num">80</div><div class="ans">C</div></div>
+    </div>
+    <p style="margin-top:20px; font-size:0.85em; color:#666; text-align:center;">
+      <span class="en">Good luck on the exam! 📚 — Based on <em>A Gift of Fire</em>, 5th Edition by Sara Baase &amp; Timothy Henry</span>
+      <span class="he">!בהצלחה במבחן 📚 — מבוסס על <em>מתנת האש</em>, מהדורה 5 מאת סארה בייס וטימותי הנרי</span>
+    </p>
+  </div>
+
+</div><!-- end container -->
+
+<script>
+function toggleLang() {
+  var body = document.body;
+  var btn = document.getElementById('langBtn');
+  if (body.classList.contains('rtl')) {
+    body.classList.remove('rtl');
+    btn.textContent = '🌐 עברית';
+  } else {
+    body.classList.add('rtl');
+    btn.textContent = '🌐 English';
+  }
+}
+
+document.querySelectorAll('.options li').forEach(function(li) {
+  li.addEventListener('click', function() {
+    var question = li.closest('.question');
+    question.querySelectorAll('.options li').forEach(function(opt) {
+      opt.classList.remove('correct', 'wrong');
+    });
+    if (li.getAttribute('data-correct') === 'true') {
+      li.classList.add('correct');
+    } else {
+      li.classList.add('wrong');
+      question.querySelectorAll('.options li').forEach(function(opt) {
+        if (opt.getAttribute('data-correct') === 'true') opt.classList.add('correct');
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>
